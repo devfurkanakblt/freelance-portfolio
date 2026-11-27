@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moda Roasters — Fresh Coffee Subscription</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bean:#2B1A12;--crema:#E9D3B4;--leaf:#2F5D50;--foam:#FBF7F0;--rust:#B4532A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--foam);color:var(--bean);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+  .wrap{max-width:70rem;margin:0 auto;padding:0 16px}
+  @media(min-width:720px){.wrap{padding:0 40px}}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .logo{font:400 1.5rem "Young Serif",serif}
+  nav a.small{color:var(--bean);font-weight:600}
+  .hero{display:grid;gap:40px;align-items:center;padding:32px 0 72px}
+  @media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr}}
+  h1{font:400 clamp(2.5rem,6vw,4.5rem)/1.02 "Young Serif",serif;margin:0;letter-spacing:-.01em}
+  .hero p{max-width:32rem;font-size:1.1875rem;margin:22px 0 30px}
+  .bag{aspect-ratio:4/5;border-radius:180px 180px 16px 16px;background:var(--leaf);position:relative;
+    display:grid;place-items:center;color:var(--crema);overflow:hidden}
+  .bag .label{background:var(--crema);color:var(--bean);padding:28px 26px;width:70%;text-align:center;border-radius:8px}
+  .bag .label b{display:block;font:400 1.75rem/1.1 "Young Serif",serif}
+  .bag .label span{font-size:.9375rem}
+  form.sub{display:flex;flex-wrap:wrap;gap:10px;max-width:30rem}
+  input{flex:1 1 14rem;padding:14px 16px;border:2px solid var(--bean);border-radius:999px;font:inherit;background:#fff}
+  button{padding:14px 24px;border:0;border-radius:999px;background:var(--rust);color:#fff;font:700 1rem Figtree,sans-serif;cursor:pointer}
+  .note{font-size:.875rem;opacity:.75;margin-top:10px}
+  .beans{background:var(--bean);color:var(--foam);padding:72px 0}
+  .beans h2,.plan h2{font:400 clamp(1.75rem,4vw,2.75rem)/1.1 "Young Serif",serif;margin:0 0 32px}
+  .list{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+  .list h3{margin:0 0 6px;font:700 1.25rem Figtree,sans-serif;color:var(--crema)}
+  .list p{margin:0;opacity:.85}
+  .plan{padding:72px 0}
+  table{width:100%;border-collapse:collapse;font-size:1rem}
+  th,td{text-align:left;padding:14px 8px;border-bottom:1px solid #d9cbb5}
+  td:last-child,th:last-child{text-align:right}
+  footer{padding:32px 0;font-size:.875rem;border-top:1px solid #d9cbb5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span class="logo">Moda Roasters</span><a class="small" href="#plans">Plans</a></nav>
+  <section class="hero">
+    <div>
+      <h1>Coffee roasted on Monday, at your door by Thursday.</h1>
+      <p>Small-batch beans from Ethiopia, Colombia and Brazil, roasted in Kadıköy and shipped within 48 hours. Pause or cancel anytime.</p>
+      <form class="sub" onsubmit="event.preventDefault();this.querySelector('button').textContent='You\'re on the list';">
+        <label for="email" style="position:absolute;left:-9999px">Email address</label>
+        <input id="email" type="email" required placeholder="you@email.com">
+        <button type="submit">Get my first bag</button>
+      </form>
+      <p class="note">First bag 50% off. No card needed to join the list.</p>
+    </div>
+    <div class="bag" aria-hidden="true"><div class="label"><b>Yirgacheffe</b><span>Jasmine, lemon, honey · 250g</span></div></div>
+  </section>
+</div>
+<section class="beans"><div class="wrap">
+  <h2>Why it tastes different</h2>
+  <div class="list">
+    <div><h3>Roasted to order</h3><p>We only roast what's been ordered that week, so nothing sits on a shelf.</p></div>
+    <div><h3>Traceable farms</h3><p>Every bag names the farm, altitude and harvest month.</p></div>
+    <div><h3>Ground your way</h3><p>Whole bean, or ground for espresso, filter, French press or cezve.</p></div>
+  </div>
+</div></section>
+<div class="wrap">
+  <section class="plan" id="plans">
+    <h2>Pick how much you drink</h2>
+    <table>
+      <thead><tr><th>Plan</th><th>Every</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>One bag, 250g</td><td>2 weeks</td><td>$14</td></tr>
+        <tr><td>Two bags, 500g</td><td>2 weeks</td><td>$26</td></tr>
+        <tr><td>Office, 1kg</td><td>1 week</td><td>$45</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <footer>Moda Roasters is a sample project built for a portfolio.</footer>
+</div>
+</body>
+</html>
