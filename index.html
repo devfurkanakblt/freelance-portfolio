@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Furkan Akbulut — Web, Bots & Video</title>
-<meta name="description" content="Freelance developer and editor. Landing pages in Next.js, Python automation, short-form video editing.">
+<title>Furkan Akbulut — Web Sitesi, Bot ve Video</title>
+<meta name="description" content="Serbest yazılımcı ve editör. İşletmeler için web sitesi, Python otomasyonu ve kısa video kurgusu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
     background:var(--cobalt);color:#fff}
   .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 
-  /* The price list: the one memorable element */
+  /* Fiyat listesi: sayfanın akılda kalan öğesi */
   .menu{margin:48px 0 80px;border-top:3px solid var(--ink)}
   .menu h2{font:600 1rem/1 "IBM Plex Sans",sans-serif;color:var(--slate);margin:16px 0 8px}
   .row{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
@@ -59,12 +59,14 @@
   }
 
   .work h2,.how h2{font:800 clamp(1.75rem,4vw,2.75rem)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;margin:0 0 24px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:20px}
   .piece{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;
     text-decoration:none;color:inherit;display:flex;flex-direction:column}
   .piece .thumb{aspect-ratio:16/10;background:var(--line);display:grid;place-items:center;
     font:600 1rem "Bricolage Grotesque",sans-serif;color:var(--slate)}
   .piece .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .piece .thumb.code{background:#14161A;place-items:center start;padding:0 20px}
+  .piece .thumb.code pre{margin:0;color:#9FE6A0;font:500 .8125rem/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap}
   .piece .body{padding:16px 18px 20px}
   .piece h3{margin:0 0 4px;font:600 1.1875rem/1.3 "Bricolage Grotesque",sans-serif}
   .piece p{margin:0;color:var(--slate);font-size:.9375rem}
@@ -90,77 +92,84 @@
 <div class="wrap">
   <header class="top">
     <a class="mark" href="#">Furkan Akbulut</a>
-    <span class="avail">Taking new orders</span>
+    <span class="avail">Yeni iş alıyorum</span>
   </header>
 
   <section class="hero">
-    <h1>Landing pages, bots and short videos, delivered in days.</h1>
-    <p>I'm a developer and video editor based in Türkiye. I build fast websites in Next.js, write Python scripts that save you hours, and cut short videos people watch to the end.</p>
+    <h1>Web siteleri, botlar ve kısa videolar. Günler içinde teslim.</h1>
+    <p>Türkiye'de çalışan bir yazılımcı ve video editörüyüm. İşletmeniz için hızlı web siteleri kuruyorum, size saatler kazandıran Python betikleri yazıyorum ve sonuna kadar izlenen kısa videolar kurguluyorum.</p>
     <div class="cta">
-      <a class="btn" href="#work">See my work</a>
+      <a class="btn" href="#work">İşlerimi gör</a>
       <a class="btn ghost" href="https://github.com/devfurkanakblt">GitHub</a>
     </div>
   </section>
 
   <section class="menu" aria-labelledby="menu-h">
-    <h2 id="menu-h">What I do, and what it costs</h2>
+    <h2 id="menu-h">Neler yapıyorum, ne kadar tutuyor</h2>
     <div class="row">
-      <h3>Landing page in Next.js + Tailwind</h3>
-      <p>From your Figma file or from scratch. Responsive on every phone, 90+ Lighthouse score, deployed for you.</p>
-      <div class="price"><b>from $40</b><span>2–7 days</span></div>
+      <h3>İşletmeniz için tek sayfalık web sitesi</h3>
+      <p>Fotoğraflar, hizmet ve fiyat listesi, harita, çalışma saatleri ve "WhatsApp'tan randevu al" butonu. Her telefonda düzgün görünür, yayına ben alırım.</p>
+      <div class="price"><b>3.500 TL'den</b><span>3–5 gün</span></div>
     </div>
     <div class="row">
-      <h3>Python script, scraper or Telegram bot</h3>
-      <p>Pull data into Excel or Sheets, automate a repetitive task, or connect two services. Includes a README and a free bug-fix week.</p>
-      <div class="price"><b>from $25</b><span>1–5 days</span></div>
+      <h3>Python betiği, veri çekme veya Telegram botu</h3>
+      <p>Verileri Excel'e veya Sheets'e aktarma, tekrar eden bir işi otomatikleştirme ya da iki servisi birbirine bağlama. Kullanım kılavuzu ve bir hafta ücretsiz hata düzeltme dahil.</p>
+      <div class="price"><b>1.500 TL'den</b><span>1–5 gün</span></div>
     </div>
     <div class="row">
-      <h3>Reels, TikTok and Shorts editing</h3>
-      <p>Hook-first cuts, word-by-word captions in English or Turkish, sound design and music. Exported 9:16.</p>
-      <div class="price"><b>from $15</b><span>1–5 days</span></div>
+      <h3>Reels, TikTok ve Shorts kurgusu</h3>
+      <p>İlk saniyede yakalayan kurgu, kelime kelime Türkçe veya İngilizce altyazı, ses tasarımı ve müzik. 9:16 formatında teslim.</p>
+      <div class="price"><b>600 TL'den</b><span>1–5 gün</span></div>
     </div>
     <div class="row">
-      <h3>Thumbnails, logos and Figma UI</h3>
-      <p>YouTube thumbnails that get clicked, simple logos, and app or website screens designed in Figma.</p>
-      <div class="price"><b>from $10</b><span>1–3 days</span></div>
+      <h3>Kapak görseli, logo ve Figma arayüz</h3>
+      <p>Tıklanan YouTube kapakları, sade logolar, Figma'da tasarlanmış uygulama ve web sitesi ekranları.</p>
+      <div class="price"><b>400 TL'den</b><span>1–3 gün</span></div>
     </div>
     <div class="row">
-      <h3>Shopify and WordPress fixes</h3>
-      <p>Broken layouts, slow pages, theme changes and plugin problems, fixed without breaking the rest of the site.</p>
-      <div class="price"><b>from $30</b><span>1–3 days</span></div>
+      <h3>Shopify ve WordPress düzeltmeleri</h3>
+      <p>Bozulan sayfa düzeni, yavaş açılan sayfalar, tema değişikliği ve eklenti sorunları. Sitenin geri kalanını bozmadan düzeltilir.</p>
+      <div class="price"><b>1.200 TL'den</b><span>1–3 gün</span></div>
     </div>
   </section>
 
   <section class="work" id="work">
-    <h2>Recent work</h2>
+    <h2>Son işler</h2>
     <div class="grid">
-      <a class="piece" href="samples/landing-roastery/index.html">
-        <div class="thumb">Coffee roastery landing page</div>
-        <div class="body"><h3>Landing page for a coffee roastery</h3><p>Responsive one-page site with a subscription form. HTML/CSS, Tailwind-style build.</p></div>
+      <a class="piece" href="samples/berber-demo/">
+        <div class="thumb"><img src="img/berber.jpg" alt="Berber salonu: deri koltuklar, aynalar ve tuğla duvar" width="800" height="532" loading="lazy"></div>
+        <div class="body"><h3>Berber sitesi, WhatsApp randevulu</h3><p>Fiyat listesi, çalışma saatleri, harita ve sabit "WhatsApp'tan randevu al" butonu.</p></div>
       </a>
-      <a class="piece" href="samples/berber-demo/index.html">
-        <div class="thumb">Barbershop site with booking</div>
-        <div class="body"><h3>Barbershop site with WhatsApp booking</h3><p>Turkish one-page site: price list, hours, map and a fixed "book on WhatsApp" button.</p></div>
+      <a class="piece" href="samples/kafe-demo/">
+        <div class="thumb"><img src="img/kafe.jpg" alt="Kafe vitrininde cam fanuslar altında pastalar" width="800" height="533" loading="lazy"></div>
+        <div class="body"><h3>Kafe ve pastane sitesi</h3><p>Menü, günlük açık saatler ve WhatsApp'tan özel pasta siparişi.</p></div>
+      </a>
+      <a class="piece" href="samples/landing-roastery/">
+        <div class="thumb"><img src="img/kahve.jpg" alt="Kahve kavurma makinesinde taze çekirdekler" width="800" height="533" loading="lazy"></div>
+        <div class="body"><h3>Kahve kavurma evi, abonelik sayfası</h3><p>Abonelik formu ve plan tablosu olan tek sayfalık satış sitesi.</p></div>
       </a>
       <a class="piece" href="https://github.com/devfurkanakblt/price-tracker-scraper">
-        <div class="thumb">Python price tracker</div>
-        <div class="body"><h3>Price tracker scraper</h3><p>Python script that collects product prices into a CSV and flags any drop.</p></div>
+        <div class="thumb code" aria-hidden="true"><pre>$ python tracker.py
+✓ 24 ürün tarandı
+↓ Kulaklık  1.299 → 1.099 TL
+✓ fiyatlar.csv kaydedildi</pre></div>
+        <div class="body"><h3>Fiyat takip botu (Python)</h3><p>Ürün fiyatlarını CSV dosyasına toplayan ve düşüşleri işaretleyen betik.</p></div>
       </a>
     </div>
   </section>
 
   <section class="how" aria-labelledby="how-h">
-    <h2 id="how-h">How an order works</h2>
+    <h2 id="how-h">Sipariş nasıl ilerliyor</h2>
     <ol>
-      <li><b>Message me</b><span>Tell me what you need. I reply within a few hours with a scope and fixed price.</span></li>
-      <li><b>I build it</b><span>You get a preview link or draft halfway through, so there are no surprises.</span></li>
-      <li><b>You approve</b><span>Revisions are included. You own everything I deliver.</span></li>
+      <li><b>Bana yazın</b><span>Neye ihtiyacınız olduğunu anlatın. Birkaç saat içinde kapsam ve sabit fiyatla dönüyorum.</span></li>
+      <li><b>Hazırlıyorum</b><span>Yarı yolda bir önizleme linki veya taslak alırsınız, sürpriz olmaz.</span></li>
+      <li><b>Onaylıyorsunuz</b><span>Düzeltmeler fiyata dahil. Teslim ettiğim her şey sizindir.</span></li>
     </ol>
   </section>
 
   <footer>
-    <span>Furkan Akbulut, Türkiye. Working with clients worldwide.</span>
-    <span><a href="https://github.com/devfurkanakblt">GitHub</a></span>
+    <span>Furkan Akbulut, Türkiye. Yurt içi ve yurt dışı müşterilerle çalışıyorum.</span>
+    <span><a href="https://github.com/devfurkanakblt">GitHub</a> · Fotoğraflar: <a href="https://unsplash.com">Unsplash</a></span>
   </footer>
 </div>
 </body>

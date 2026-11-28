@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makas &amp; Ustura — Erkek Kuaförü, Kadıköy</title>
 <meta name="description" content="Kadıköy'de saç kesimi, sakal tıraşı ve bakım. WhatsApp'tan hemen randevu alın.">
+<link rel="preload" as="image" href="img/salon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
@@ -14,8 +15,13 @@
   body{margin:0;background:var(--chalk);color:var(--navy);font:400 1.0625rem/1.6 Karla,system-ui,sans-serif;padding-bottom:84px}
   a:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
   .wrap{max-width:46rem;margin:0 auto;padding:0 16px}
-  .hero{background:var(--navy);color:var(--chalk);padding:44px 0 36px;
-    background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(200,155,75,.08) 22px 30px)}
+  .hero{background:var(--navy) url(img/salon.jpg) center/cover no-repeat;color:var(--chalk);padding:120px 0 36px;position:relative}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,36,51,.25) 0%,rgba(27,36,51,.92) 62%)}
+  .hero .wrap{position:relative}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gallery figure{margin:0}
+  .gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}
+  .gallery figcaption{font-size:.875rem;color:var(--steel);margin-top:6px}
   .hero small{color:var(--brass);font-weight:600;font-size:1rem}
   h1{font:700 clamp(2.75rem,12vw,4.5rem)/.95 Oswald,sans-serif;margin:8px 0 14px;text-transform:uppercase}
   .hero p{margin:0;max-width:30rem;color:#D6DAE2}
@@ -57,6 +63,12 @@
     <li><div>Cilt bakımı<span>Maske ve buhar</span></div><b>400 TL</b></li>
   </ul>
 
+  <h2>Salonumuz</h2>
+  <div class="gallery">
+    <figure><img src="img/kesim.jpg" alt="Berber makine ile saç kesiyor" width="900" height="600" loading="lazy"><figcaption>Makine ve makas kesim</figcaption></figure>
+    <figure><img src="img/sakal.jpg" alt="Koltukta sakal tıraşı olan müşteri" width="900" height="600" loading="lazy"><figcaption>Sıcak havlu ile sakal tıraşı</figcaption></figure>
+  </div>
+
   <h2>Bizi bulun</h2>
   <div class="info">
     <div><h3>Adres</h3><p>Örnek Sok. No: 12, Caferağa Mah., Kadıköy / İstanbul<br><a href="https://maps.google.com/?q=Kadıköy+İstanbul">Yol tarifi al</a></p></div>
@@ -70,7 +82,7 @@
     <blockquote>"Sakal tıraşı efsane, sıcak havlu detayı çok iyi."<cite>Google yorumu</cite></blockquote>
   </div>
 
-  <footer>Bu sayfa bir örnek tasarımdır. İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
+  <footer>Bu sayfa bir örnek tasarımdır; işletme adı, adres ve telefon temsilidir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a>.<br> İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
 </main>
 
 <div class="book"><a href="https://wa.me/900000000000?text=Merhaba%2C%20randevu%20almak%20istiyorum.">WhatsApp'tan randevu al</a></div>

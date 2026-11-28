@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lodos Kahve &amp; Pasta — Moda, Kadıköy</title>
 <meta name="description" content="Moda'da üçüncü dalga kahve ve günlük pastalar. Menü, saatler ve WhatsApp'tan özel pasta siparişi.">
+<link rel="preload" as="image" href="img/vitrin.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -14,7 +15,11 @@
   body{margin:0;background:var(--sand);color:var(--ink);font:400 1.0625rem/1.6 "Nunito Sans",system-ui,sans-serif;padding-bottom:84px}
   a:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
   .wrap{max-width:46rem;margin:0 auto;padding:0 16px}
-  .hero{background:var(--sea);color:var(--sand);padding:44px 0 40px;border-radius:0 0 40px 40px}
+  .hero{background:var(--sea) url(img/vitrin.jpg) center/cover no-repeat;color:var(--sand);padding:130px 0 40px;border-radius:0 0 40px 40px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,90,107,.15) 0%,rgba(30,90,107,.94) 64%)}
+  .hero .wrap{position:relative}
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+  .photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
   .hero small{font-weight:700;opacity:.8}
   h1{font:600 clamp(2.5rem,11vw,4rem)/1 Fraunces,serif;margin:8px 0 14px}
   .hero p{margin:0;max-width:30rem}
@@ -44,6 +49,11 @@
 </div></header>
 
 <main class="wrap">
+  <div class="photos">
+    <img src="img/latte.jpg" alt="Ahşap tezgâhta latte art yapılmış seramik fincan" width="900" height="600" loading="lazy">
+    <img src="img/pastalar.jpg" alt="Pastane vitrininde dizili tatlılar" width="900" height="600" loading="lazy">
+  </div>
+
   <h2>Menü</h2>
   <div class="menu">
     <h3>Kahveler</h3>
@@ -71,7 +81,7 @@
     <p>Her gün 08:00–22:00 · <a href="tel:+900000000000">0 (216) 000 00 00</a></p>
   </div>
 
-  <footer>Bu sayfa bir örnek tasarımdır. İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
+  <footer>Bu sayfa bir örnek tasarımdır; işletme adı, adres ve telefon temsilidir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a>.<br> İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
 </main>
 
 <div class="book"><a href="https://wa.me/900000000000?text=Merhaba%2C%20%C3%B6zel%20pasta%20sipari%C5%9Fi%20vermek%20istiyorum.">WhatsApp'tan sipariş ver</a></div>
