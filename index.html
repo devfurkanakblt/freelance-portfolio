@@ -80,6 +80,10 @@
   .work{margin:8px 0 72px}
   .work .hint{color:var(--slate);max-width:38rem;margin:-12px 0 28px}
   .phones{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;margin:0 -4px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 18px;padding-bottom:4px}
+  .tabs a{flex:0 0 auto;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9375rem}
+  .tabs a.on{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  @media(min-width:900px){.tabs{display:none}}
   .phone{flex:0 0 252px;margin:0;scroll-snap-align:start}
   .screen{width:252px;height:520px;border:10px solid #14161A;border-radius:34px;overflow:hidden;background:#fff;position:relative;
     box-shadow:0 0 0 2px var(--line)}
@@ -115,24 +119,25 @@
   <section class="work" id="work" aria-labelledby="work-h">
     <h2 id="work-h">Son işler</h2>
     <p class="hint">Bunlar ekran görüntüsü değil, çalışan siteler. Telefonların içinde kaydırıp butonlara dokunabilirsiniz.</p>
-    <div class="phones">
-      <figure class="phone">
+    <div class="tabs" role="tablist" aria-label="Örnek siteler"><a href="#d-berber" data-t="d-berber">Berber</a><a href="#d-kafe" data-t="d-kafe">Kafe</a><a href="#d-kuafor" data-t="d-kuafor">Kuaför</a><a href="#d-meyhane" data-t="d-meyhane">Meyhane</a><a href="#d-kahve" data-t="d-kahve">Kahve</a></div>
+    <div class="phones" id="phones">
+      <figure class="phone" id="d-berber">
         <div class="screen"><iframe src="samples/berber-demo/" title="Berber sitesi örneği" loading="lazy"></iframe></div>
         <figcaption><b>Berber</b>Fiyatlar aynada, randevu seçilip WhatsApp'tan gönderiliyor. <a href="samples/berber-demo/">Tam ekran aç</a></figcaption>
       </figure>
-      <figure class="phone">
+      <figure class="phone" id="d-kafe">
         <div class="screen"><iframe src="samples/kafe-demo/" title="Kafe ve pastane sitesi örneği" loading="lazy"></iframe></div>
         <figcaption><b>Kafe ve pastane</b>Vitrin fiyat kartları, canlı açık/kapalı bilgisi, pasta sipariş kutusu. <a href="samples/kafe-demo/">Tam ekran aç</a></figcaption>
       </figure>
-      <figure class="phone">
+      <figure class="phone" id="d-kuafor">
         <div class="screen"><iframe src="samples/kuafor-demo/" title="Kadın kuaförü sitesi örneği" loading="lazy"></iframe></div>
         <figcaption><b>Kadın kuaförü</b>Dokunulan renk kartelası, süresi çizgiyle gösterilen hizmet listesi. <a href="samples/kuafor-demo/">Tam ekran aç</a></figcaption>
       </figure>
-      <figure class="phone">
+      <figure class="phone" id="d-meyhane">
         <div class="screen"><iframe src="samples/restoran-demo/" title="Meyhane sitesi örneği" loading="lazy"></iframe></div>
         <figcaption><b>Meyhane</b>Meze tepsisinden seçim, el yazısı adisyon, ön siparişli masa rezervasyonu. <a href="samples/restoran-demo/">Tam ekran aç</a></figcaption>
       </figure>
-      <figure class="phone">
+      <figure class="phone" id="d-kahve">
         <div class="screen"><iframe src="samples/landing-roastery/" title="Kahve kavurma evi sitesi örneği" loading="lazy"></iframe></div>
         <figcaption><b>Kahve kavurma evi</b>Kavurma eğrisi, fincan sayısına göre abonelik hesaplayıcı. <a href="samples/landing-roastery/">Tam ekran aç</a></figcaption>
       </figure>
@@ -190,5 +195,20 @@
     <span><a href="https://github.com/devfurkanakblt">GitHub</a> · Fotoğraflar: <a href="https://unsplash.com">Unsplash</a></span>
   </footer>
 </div>
+<script>
+(function(){
+  var row=document.getElementById('phones'),tabs=[].slice.call(document.querySelectorAll('.tabs a'));
+  if(!row||!tabs.length)return;
+  function mark(id){tabs.forEach(function(t){var on=t.dataset.t===id;t.classList.toggle('on',on);t.setAttribute('aria-current',on?'true':'false')})}
+  tabs.forEach(function(t){t.addEventListener('click',function(e){
+    var el=document.getElementById(t.dataset.t);if(!el||getComputedStyle(row).display==='grid')return;
+    e.preventDefault();row.scrollLeft=el.offsetLeft-row.offsetLeft;mark(t.dataset.t);
+  })});
+  row.addEventListener('scroll',function(){
+    var best=null,d=1e9;[].forEach.call(row.children,function(c){var x=Math.abs(c.offsetLeft-row.offsetLeft-row.scrollLeft);if(x<d){d=x;best=c.id}});mark(best);
+  },{passive:true});
+  mark(tabs[0].dataset.t);
+})();
+</script>
 </body>
 </html>
