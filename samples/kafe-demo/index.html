@@ -4,86 +4,210 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lodos Kahve &amp; Pasta — Moda, Kadıköy</title>
-<meta name="description" content="Moda'da üçüncü dalga kahve ve günlük pastalar. Menü, saatler ve WhatsApp'tan özel pasta siparişi.">
+<meta name="description" content="Moda'da kahve ve günlük pastalar. Vitrinde bugün ne var, saatler ve WhatsApp'tan özel gün pastası siparişi.">
 <link rel="preload" as="image" href="img/vitrin.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Caveat:wght@600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{--sea:#1E5A6B;--sand:#F3EBDD;--berry:#A23B4F;--ink:#22302F;--muted:#62706E;--line:#E0D5C2}
+  :root{
+    --cherry:#C8102E;
+    --navy:#14325C;
+    --butter:#F7E9A8;
+    --white:#FFFFFF;
+    --glass:#E8F1F4;
+    --ink:#1C2333;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--sand);color:var(--ink);font:400 1.0625rem/1.6 "Nunito Sans",system-ui,sans-serif;padding-bottom:84px}
-  a:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
-  .wrap{max-width:46rem;margin:0 auto;padding:0 16px}
-  .hero{background:var(--sea) url(img/vitrin.jpg) center/cover no-repeat;color:var(--sand);padding:130px 0 40px;border-radius:0 0 40px 40px;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,90,107,.15) 0%,rgba(30,90,107,.94) 64%)}
-  .hero .wrap{position:relative}
-  .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
-  .photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
-  .hero small{font-weight:700;opacity:.8}
-  h1{font:600 clamp(2.5rem,11vw,4rem)/1 Fraunces,serif;margin:8px 0 14px}
-  .hero p{margin:0;max-width:30rem}
-  .open{display:inline-block;margin-top:18px;background:var(--sand);color:var(--sea);font-weight:700;padding:6px 12px;border-radius:999px;font-size:.9375rem}
-  h2{font:600 1.75rem/1.15 Fraunces,serif;margin:44px 0 12px;color:var(--sea)}
-  .menu h3{font:700 1rem "Nunito Sans",sans-serif;color:var(--berry);margin:22px 0 4px}
-  .menu li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dotted var(--line)}
-  .menu li span{color:var(--muted);font-size:.9375rem;display:block}
-  ul{list-style:none;margin:0;padding:0}
-  .menu b{white-space:nowrap}
-  .cake{background:#fff;border:2px solid var(--berry);border-radius:16px;padding:20px;margin-top:40px}
-  .cake h2{margin:0 0 8px;color:var(--berry)}
-  .cake p{margin:0}
-  .info p{margin:0 0 8px}
-  .info a{color:var(--sea);font-weight:700}
-  footer{margin:48px 0 24px;color:var(--muted);font-size:.875rem}
-  .book{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(243,235,221,.96);border-top:1px solid var(--line)}
-  .book a{display:block;max-width:46rem;margin:0 auto;text-align:center;background:#1FAF55;color:#fff;font:700 1.125rem "Nunito Sans",sans-serif;padding:16px;border-radius:12px;text-decoration:none}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--white);color:var(--ink);font:400 1.0625rem/1.6 Manrope,system-ui,sans-serif}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
+  .wrap{max-width:64rem;margin:0 auto;padding:0 16px}
+  @media(min-width:760px){.wrap{padding:0 40px}}
+
+  /* Tente: sayfanın imzası */
+  .awning{height:78px;position:relative;
+    background:repeating-linear-gradient(90deg,var(--cherry) 0 44px,var(--white) 44px 88px)}
+  .awning::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:22px;
+    background:radial-gradient(circle at 22px 0,var(--cherry) 21px,transparent 22px) 0 0/88px 22px repeat-x,
+               radial-gradient(circle at 66px 0,#f3f3f3 21px,transparent 22px) 0 0/88px 22px repeat-x;
+    filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
+  .bar{background:var(--navy);color:var(--white);font-weight:600;font-size:.9375rem}
+  .bar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8a93a3;margin-right:8px;vertical-align:1px}
+  .dot.on{background:#4ade80}
+
+  .front{padding-top:64px;padding-bottom:32px;display:grid;gap:28px;align-items:end}
+  @media(min-width:860px){.front{grid-template-columns:1fr 1.05fr}}
+  .front h1{margin:0;font:400 clamp(3rem,12vw,6.25rem)/.9 Gloock,serif;color:var(--navy);letter-spacing:-.02em}
+  .front h1 em{font:800 clamp(1.05rem,3vw,1.375rem)/1.2 Manrope,sans-serif;font-style:normal;color:var(--cherry);display:block;letter-spacing:.01em;margin-top:14px}
+  .front p{margin:18px 0 0;max-width:28rem;font-size:1.125rem}
+  .window{margin:0;position:relative;border:8px solid var(--navy);border-radius:4px;aspect-ratio:4/3;overflow:hidden;background:var(--glass)}
+  .window img{width:100%;height:100%;object-fit:cover;display:block}
+  .window::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.28) 45%,transparent 55%)}
+  .window figcaption{position:absolute;left:14px;bottom:12px;background:var(--white);padding:4px 12px;border-radius:3px;
+    font:600 1.5rem/1.2 Caveat,cursive;color:var(--cherry);transform:rotate(-2deg)}
+
+  /* Vitrin: fiyat kartları */
+  .case{background:var(--glass);margin-top:40px;padding:40px 0 48px;border-top:6px solid var(--navy)}
+  .case h2,.order h2,.visit h2{margin:0 0 6px;font:400 clamp(2rem,5vw,2.75rem)/1.05 Gloock,serif;color:var(--navy)}
+  .case .lead{margin:0 0 26px}
+  .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:30px 18px}
+  .tag{position:relative;background:var(--white);padding:18px 16px 14px;border-radius:2px;
+    box-shadow:0 1px 0 #c9d6dc,0 10px 0 -4px #d7e3e8}
+  .tag::before{content:"";position:absolute;left:50%;top:-14px;width:2px;height:16px;background:#a77b4f}
+  .tag:nth-child(3n+1){transform:rotate(-1.5deg)}
+  .tag:nth-child(3n+2){transform:rotate(1deg)}
+  .tag h3{margin:0;font:600 1.75rem/1.05 Caveat,cursive;color:var(--ink)}
+  .tag p{margin:2px 0 8px;font-size:.875rem;color:#4b5567}
+  .tag b{font:600 1.75rem/1 Caveat,cursive;color:var(--cherry)}
+  .tag.coffee h3{color:var(--navy)}
+  .split{margin:36px 0 0;display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:start}
+  .split img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}
+
+  /* Pasta kutusu siparişi */
+  .order{padding-top:56px;padding-bottom:56px}
+  .box{margin-top:20px;border:3px solid var(--navy);border-radius:4px;position:relative;
+    background:repeating-linear-gradient(90deg,transparent 0 calc(50% - 6px),var(--cherry) calc(50% - 6px) calc(50% + 6px),transparent calc(50% + 6px)) top/100% 100% no-repeat,var(--butter)}
+  .box-inner{background:var(--white);margin:28px 16px;padding:22px 18px;border-radius:4px;display:grid;gap:18px}
+  @media(min-width:760px){.box-inner{margin:36px 15%;grid-template-columns:1fr 1fr}}
+  .field label,.field legend{display:block;font-weight:800;margin-bottom:6px;padding:0}
+  fieldset{border:0;margin:0;padding:0}
+  .step{display:flex;align-items:center;gap:0;border:2px solid var(--navy);border-radius:999px;width:max-content}
+  .step button{width:44px;height:44px;border:0;background:transparent;font:800 1.25rem Manrope,sans-serif;color:var(--navy);cursor:pointer;border-radius:999px}
+  .step output{min-width:5.5rem;text-align:center;font-weight:800}
+  select,input[type=date],textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--navy);border-radius:6px;background:var(--white);color:var(--ink)}
+  textarea{resize:vertical;min-height:4.5rem}
+  .full{grid-column:1/-1}
+  .total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:2px dashed var(--navy);padding-top:16px}
+  .total strong{font:400 1.75rem Gloock,serif;color:var(--navy)}
+  .total small{display:block;color:#4b5567}
+  .send{display:inline-block;background:#1FAF55;color:var(--white);text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
+
+  .visit{padding-top:8px;padding-bottom:40px;display:grid;gap:20px}
+  @media(min-width:760px){.visit{grid-template-columns:1fr 1fr;align-items:start}}
+  .visit p{margin:0 0 8px}
+  .visit a{font-weight:800;color:var(--cherry)}
+  footer{border-top:1px solid #dfe6ea;padding:20px 0 32px;font-size:.875rem;color:#4b5567}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <small>Moda, Kadıköy</small>
-  <h1>Lodos Kahve &amp; Pasta</h1>
-  <p>Her sabah taze çekilen kahve, gün içinde fırından çıkan pastalar. Denize iki sokak.</p>
-  <span class="open">Bugün 08:00–22:00 açık</span>
-</div></header>
+<div class="bar"><div class="wrap"><span id="status"><span class="dot"></span>Her gün 08:00–22:00</span><span>Moda Cad., Kadıköy</span></div></div>
+<div class="awning" aria-hidden="true"></div>
 
-<main class="wrap">
-  <div class="photos">
-    <img src="img/latte.jpg" alt="Ahşap tezgâhta latte art yapılmış seramik fincan" width="900" height="600" loading="lazy">
-    <img src="img/pastalar.jpg" alt="Pastane vitrininde dizili tatlılar" width="900" height="600" loading="lazy">
-  </div>
-
-  <h2>Menü</h2>
-  <div class="menu">
-    <h3>Kahveler</h3>
-    <ul>
-      <li><div>Filtre kahve<span>Günün çekirdeği, V60</span></div><b>140 TL</b></li>
-      <li><div>Flat white<span>Çift shot espresso</span></div><b>160 TL</b></li>
-      <li><div>Türk kahvesi<span>Lokum ile</span></div><b>110 TL</b></li>
-    </ul>
-    <h3>Pastalar</h3>
-    <ul>
-      <li><div>San Sebastian<span>Dilim</span></div><b>220 TL</b></li>
-      <li><div>Fıstıklı rulo<span>Antep fıstığı, beyaz çikolata</span></div><b>190 TL</b></li>
-      <li><div>Pastel de nata<span>Fırından sıcak</span></div><b>90 TL</b></li>
-    </ul>
-  </div>
-
-  <section class="cake">
-    <h2>Özel gün pastası</h2>
-    <p>Doğum günü, nişan ya da kutlama için 2 gün önceden sipariş verin. Kişi sayısını ve tadı yazmanız yeterli.</p>
+<main>
+  <section class="wrap front">
+    <div>
+      <h1>Lodos<em>Kahve &amp; Pasta</em></h1>
+      <p>Moda'da, denize iki sokak. Kahve her sabah taze çekilir, pastalar gün boyu fırından çıkar.</p>
+    </div>
+    <figure class="window">
+      <img src="img/vitrin.jpg" alt="Kafe vitrininde cam fanuslar altında pastalar ve kurabiyeler" width="1600" height="1067">
+      <figcaption>Bugün vitrinde</figcaption>
+    </figure>
   </section>
 
-  <h2>Bizi bulun</h2>
-  <div class="info">
-    <p>Örnek Sok. No: 7, Moda Mah., Kadıköy / İstanbul · <a href="https://maps.google.com/?q=Moda+Kadıköy">Yol tarifi al</a></p>
-    <p>Her gün 08:00–22:00 · <a href="tel:+900000000000">0 (216) 000 00 00</a></p>
-  </div>
+  <section class="case" aria-labelledby="vitrin">
+    <div class="wrap">
+      <h2 id="vitrin">Vitrinde ne var</h2>
+      <p class="lead">Fiyatlar dilim ve fincan başına.</p>
+      <div class="shelf">
+        <div class="tag"><h3>San Sebastian</h3><p>Yanık cheesecake, dilim</p><b>220 TL</b></div>
+        <div class="tag"><h3>Fıstıklı rulo</h3><p>Antep fıstığı, beyaz çikolata</p><b>190 TL</b></div>
+        <div class="tag"><h3>Pastel de nata</h3><p>Fırından sıcak</p><b>90 TL</b></div>
+        <div class="tag"><h3>Frambuazlı tart</h3><p>Vanilyalı krema</p><b>170 TL</b></div>
+        <div class="tag coffee"><h3>Filtre kahve</h3><p>Günün çekirdeği, V60</p><b>140 TL</b></div>
+        <div class="tag coffee"><h3>Flat white</h3><p>Çift shot espresso</p><b>160 TL</b></div>
+        <div class="tag coffee"><h3>Türk kahvesi</h3><p>Lokum ile</p><b>110 TL</b></div>
+        <div class="tag coffee"><h3>Demleme çay</h3><p>İnce belli bardakta</p><b>45 TL</b></div>
+      </div>
+      <div class="split">
+        <img src="img/latte.jpg" alt="Ahşap tezgâhta latte art yapılmış seramik fincan" width="900" height="600" loading="lazy">
+        <img src="img/pastalar.jpg" alt="Pastane vitrininde dizili tatlılar, arkada çalışan pastacılar" width="900" height="600" loading="lazy">
+      </div>
+    </div>
+  </section>
 
-  <footer>Bu sayfa bir örnek tasarımdır; işletme adı, adres ve telefon temsilidir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a>.<br> İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
+  <section class="wrap order" aria-labelledby="siparis">
+    <h2 id="siparis">Özel gün pastası</h2>
+    <p>Doğum günü, nişan ya da kutlama için en az 2 gün önceden sipariş verin.</p>
+    <form class="box" id="cake" onsubmit="return false">
+      <div class="box-inner">
+        <div class="field">
+          <span id="kisi-l" style="font-weight:800;display:block;margin-bottom:6px">Kaç kişilik</span>
+          <div class="step" role="group" aria-labelledby="kisi-l">
+            <button type="button" id="minus" aria-label="Kişi sayısını azalt">−</button>
+            <output id="kisi">8 kişi</output>
+            <button type="button" id="plus" aria-label="Kişi sayısını artır">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="tat">Tadı</label>
+          <select id="tat">
+            <option>Çikolatalı, fındık pralinli</option>
+            <option>Frambuazlı, beyaz çikolatalı</option>
+            <option>Fıstıklı, vişneli</option>
+            <option>San Sebastian (bütün)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tarih">Teslim günü</label>
+          <input type="date" id="tarih" required>
+        </div>
+        <div class="field">
+          <label for="yazi">Pastanın üstüne yazı</label>
+          <textarea id="yazi" maxlength="40" placeholder="İyi ki doğdun Elif"></textarea>
+        </div>
+        <div class="total full">
+          <div><strong id="fiyat">1.600 TL</strong><small>Tahmini fiyat, kesin fiyatı mesajla bildiririz.</small></div>
+          <a class="send" id="send" href="#">Siparişi WhatsApp'tan gönder</a>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="wrap visit" aria-labelledby="gel">
+    <div>
+      <h2 id="gel">Bize uğrayın</h2>
+      <p>Örnek Sok. No: 7, Moda Mah., Kadıköy / İstanbul</p>
+      <p><a href="https://maps.google.com/?q=Moda+Kadıköy">Haritada aç</a> · <a href="tel:+900000000000">0 (216) 000 00 00</a></p>
+    </div>
+    <div>
+      <p>Her gün 08:00–22:00. Hafta sonu kahvaltı 09:00–13:00 arası.</p>
+      <p>Paket servis için WhatsApp'tan yazmanız yeterli.</p>
+    </div>
+  </section>
+
+  <footer class="wrap">Bu sayfa bir örnek tasarımdır; işletme adı, adres ve telefon temsilidir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a>.<br>İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
 </main>
 
-<div class="book"><a href="https://wa.me/900000000000?text=Merhaba%2C%20%C3%B6zel%20pasta%20sipari%C5%9Fi%20vermek%20istiyorum.">WhatsApp'tan sipariş ver</a></div>
+<script>
+(function(){
+  var PHONE='900000000000';
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));
+  var h=now.getHours(), open=h>=8&&h<22, st=document.getElementById('status');
+  st.innerHTML='<span class="dot'+(open?' on':'')+'"></span>'+(open?'Şu an açık, 22:00\'ye kadar':'Şu an kapalı, 08:00\'de açılıyor');
+
+  var kisi=8, prices={'Çikolatalı, fındık pralinli':200,'Frambuazlı, beyaz çikolatalı':210,'Fıstıklı, vişneli':240,'San Sebastian (bütün)':190};
+  var out=document.getElementById('kisi'),tat=document.getElementById('tat'),tarih=document.getElementById('tarih'),
+      yazi=document.getElementById('yazi'),fiyat=document.getElementById('fiyat'),send=document.getElementById('send');
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  var min=new Date(now);min.setDate(now.getDate()+2);tarih.min=iso(min);tarih.value=iso(min);
+  function tr(n){return n.toLocaleString('tr-TR')}
+  function update(){
+    out.textContent=kisi+' kişi';
+    var total=Math.round(kisi*prices[tat.value]/50)*50;
+    fiyat.textContent=tr(total)+' TL';
+    var d=tarih.value?new Date(tarih.value+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'}):'';
+    var msg='Merhaba, '+d+' için '+kisi+' kişilik '+tat.value.toLowerCase()+' pasta sipariş etmek istiyorum.'+(yazi.value.trim()?' Üstüne yazı: "'+yazi.value.trim()+'".':'');
+    send.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+  }
+  document.getElementById('minus').onclick=function(){kisi=Math.max(4,kisi-2);update()};
+  document.getElementById('plus').onclick=function(){kisi=Math.min(40,kisi+2);update()};
+  [tat,tarih,yazi].forEach(function(el){el.addEventListener('input',update)});
+  update();
+})();
+</script>
 </body>
 </html>

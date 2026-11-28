@@ -4,95 +4,206 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moda Roasters — Taze Kavrulmuş Kahve Aboneliği</title>
-<meta name="description" content="Kadıköy'de küçük partiler halinde kavrulan kahve çekirdekleri, 48 saat içinde kapınızda. İstediğiniz zaman durdurun veya iptal edin.">
-<link rel="preload" as="image" href="img/kavurma.jpg">
+<meta name="description" content="Kadıköy'de her pazartesi kavrulan kahve, 48 saat içinde kapınızda. Günde kaç fincan içtiğinizi seçin, size uygun aboneliği hesaplayalım.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root{--bean:#2B1A12;--crema:#E9D3B4;--leaf:#2F5D50;--foam:#FBF7F0;--rust:#B4532A}
+  :root{
+    --paper:#EEF2EA;   /* kavurma kayıt kâğıdı */
+    --grid:#D5DECF;
+    --ink:#2E1D14;     /* kavrulmuş çekirdek */
+    --heat:#C8361F;    /* çekirdek sıcaklığı eğrisi */
+    --green:#5E7233;   /* çiğ çekirdek */
+    --kraft:#C7A57A;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--foam);color:var(--bean);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 "Familjen Grotesk",system-ui,sans-serif}
   a{color:inherit}
-  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
-  .wrap{max-width:70rem;margin:0 auto;padding:0 16px}
-  @media(min-width:720px){.wrap{padding:0 40px}}
-  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-  .logo{font:400 1.5rem "Young Serif",serif}
-  nav a.small{color:var(--bean);font-weight:600}
-  .hero{display:grid;gap:40px;align-items:center;padding:32px 0 72px}
-  @media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr}}
-  h1{font:400 clamp(2.5rem,6vw,4.5rem)/1.02 "Young Serif",serif;margin:0;letter-spacing:-.01em}
-  .hero p{max-width:32rem;font-size:1.1875rem;margin:22px 0 30px}
-  .bag{aspect-ratio:4/5;border-radius:180px 180px 16px 16px;background:var(--leaf);position:relative;overflow:hidden;margin:0}
-  .bag img{width:100%;height:100%;object-fit:cover;display:block}
-  .bag figcaption{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:78%;
-    background:var(--crema);color:var(--bean);padding:18px 20px;text-align:center;border-radius:8px}
-  .bag figcaption b{display:block;font:400 1.5rem/1.1 "Young Serif",serif}
-  .bag figcaption span{font-size:.9375rem}
-  form.sub{display:flex;flex-wrap:wrap;gap:10px;max-width:30rem}
-  input{flex:1 1 14rem;padding:14px 16px;border:2px solid var(--bean);border-radius:999px;font:inherit;background:#fff;color:var(--bean)}
-  button{padding:14px 24px;border:0;border-radius:999px;background:var(--rust);color:#fff;font:700 1rem Figtree,sans-serif;cursor:pointer}
-  .note{font-size:.875rem;opacity:.75;margin-top:10px}
+  :focus-visible{outline:3px solid var(--heat);outline-offset:3px}
+  .wrap{max-width:72rem;margin:0 auto;padding:0 16px}
+  @media(min-width:760px){.wrap{padding:0 40px}}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid var(--ink)}
+  .logo{font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+  nav a{font-weight:500}
+
+  .hero{display:grid;gap:28px;padding:40px 0 48px}
+  @media(min-width:900px){.hero{grid-template-columns:.9fr 1.1fr;align-items:center}}
+  .hero h1{margin:0;font:700 clamp(2.6rem,6.5vw,4.75rem)/.95 "Familjen Grotesk",sans-serif;letter-spacing:-.035em}
+  .hero p{margin:20px 0 0;max-width:30rem;font-size:1.1875rem}
+  .chart{background:#fff;border:2px solid var(--ink);padding:14px 12px 8px}
+  .chart svg{display:block;width:100%;height:auto}
+  .chart figcaption{font-size:.875rem;padding:6px 4px 2px;color:#5a4a3f}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:15px;fill:#6b5a4e}
+  .curve{fill:none;stroke:var(--heat);stroke-width:3.5;stroke-linecap:round}
+  .ror{fill:none;stroke:var(--green);stroke-width:2;stroke-dasharray:5 5}
+  @media (prefers-reduced-motion:no-preference){
+    .curve{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.6s cubic-bezier(.3,.1,.3,1) .3s forwards}
+    .mark{opacity:0;animation:show .4s ease forwards}
+    .m1{animation-delay:2.2s}.m2{animation-delay:2.8s}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    @keyframes show{to{opacity:1}}
+  }
+
+  .strip{display:grid;grid-template-columns:1fr;gap:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  @media(min-width:760px){.strip{grid-template-columns:1fr 2fr}}
+  .strip img{width:100%;height:100%;min-height:260px;max-height:440px;object-fit:cover;display:block}
+  .strip .facts{padding:28px 24px;display:grid;gap:22px;align-content:center;background:var(--ink);color:var(--paper)}
+  @media(min-width:760px){.strip .facts{grid-template-columns:repeat(3,1fr);padding:40px}}
+  .facts h3{margin:0 0 6px;font-size:1.25rem;font-weight:700;color:var(--kraft)}
+  .facts p{margin:0}
+
+  section.calc,section.origin,section.join{padding:60px 0}
+  h2{margin:0 0 8px;font:700 clamp(1.9rem,4.5vw,3rem)/1 "Familjen Grotesk",sans-serif;letter-spacing:-.03em}
+  .sub{margin:0 0 28px;max-width:36rem}
+  .meter{display:grid;gap:24px}
+  @media(min-width:860px){.meter{grid-template-columns:1.1fr .9fr;align-items:center}}
+  .cups{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px;min-height:52px}
+  .cup{width:40px;height:44px;position:relative}
+  .cup::before{content:"";position:absolute;left:0;top:6px;width:32px;height:34px;background:var(--ink);border-radius:2px 2px 12px 12px}
+  .cup::after{content:"";position:absolute;right:0;top:12px;width:12px;height:16px;border:4px solid var(--ink);border-left:0;border-radius:0 10px 10px 0}
+  input[type=range]{width:100%;accent-color:var(--heat);height:28px}
+  .scale{display:flex;justify-content:space-between;font-size:.875rem;color:#5a4a3f}
+  .ticket{background:#fff;border:2px solid var(--ink);padding:22px 22px 24px;position:relative}
+  .ticket::before{content:"";position:absolute;left:-2px;right:-2px;top:-12px;height:12px;
+    background:radial-gradient(circle at 8px 12px,var(--ink) 6px,transparent 7px) 0 0/16px 12px repeat-x}
+  .ticket dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:10px 16px}
+  .ticket dt{color:#5a4a3f}
+  .ticket dd{margin:0;font-weight:700;text-align:right}
+  .ticket .big{margin-top:14px;border-top:2px dashed var(--ink);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline}
+  .ticket .big b{font-size:2.25rem;letter-spacing:-.03em}
+
+  .origin table{width:100%;border-collapse:collapse}
+  .origin th,.origin td{text-align:left;padding:14px 10px 14px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+  .origin thead th{font-weight:500;color:#5a4a3f;border-bottom:2px solid var(--ink)}
+  .origin td:first-child{font-weight:700;font-size:1.125rem}
+  .origin .notes{color:var(--green);font-weight:500}
+  .scroll{overflow-x:auto}
+  .origin table{min-width:40rem}
+
+  .join{border-top:2px solid var(--ink)}
+  form.sub-f{display:flex;flex-wrap:wrap;gap:10px;max-width:34rem}
+  form.sub-f input{flex:1 1 15rem;padding:14px 16px;border:2px solid var(--ink);font:inherit;background:#fff;color:var(--ink);border-radius:0}
+  form.sub-f button{padding:14px 22px;border:2px solid var(--ink);background:var(--heat);color:#fff;font:700 1rem "Familjen Grotesk",sans-serif;cursor:pointer;border-radius:0}
+  .note{font-size:.875rem;margin-top:10px;color:#5a4a3f}
   .sr{position:absolute;left:-9999px}
-  .beans{background:var(--bean) url(img/cekirdek.jpg) center/cover;color:var(--foam);padding:88px 0;position:relative}
-  .beans::before{content:"";position:absolute;inset:0;background:rgba(43,26,18,.86)}
-  .beans .wrap{position:relative}
-  .beans h2,.plan h2{font:400 clamp(1.75rem,4vw,2.75rem)/1.1 "Young Serif",serif;margin:0 0 32px}
-  .list{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
-  .list h3{margin:0 0 6px;font:700 1.25rem Figtree,sans-serif;color:var(--crema)}
-  .list p{margin:0;opacity:.9}
-  .plan{padding:72px 0}
-  .table{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:1rem}
-  th,td{text-align:left;padding:14px 8px;border-bottom:1px solid #d9cbb5}
-  td:last-child,th:last-child{text-align:right;white-space:nowrap}
-  footer{padding:32px 0;font-size:.875rem;border-top:1px solid #d9cbb5}
+  footer{padding:24px 0 36px;font-size:.875rem;border-top:1px solid var(--grid);color:#5a4a3f}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav><span class="logo">Moda Roasters</span><a class="small" href="#plans">Planlar</a></nav>
+  <nav><span class="logo">Moda Roasters</span><a href="#hesapla">Aboneliğini hesapla</a></nav>
+
   <section class="hero">
     <div>
-      <h1>Pazartesi kavrulur, Perşembe kapınızda.</h1>
-      <p>Etiyopya, Kolombiya ve Brezilya'dan çekirdekler, Kadıköy'de küçük partiler halinde kavrulup 48 saat içinde kargoya verilir. İstediğiniz zaman durdurun veya iptal edin.</p>
-      <form class="sub" onsubmit="event.preventDefault();var b=this.querySelector('button');b.textContent='Listeye eklendiniz ✓';b.disabled=true;">
-        <label for="email" class="sr">E-posta adresiniz</label>
-        <input id="email" type="email" required placeholder="ornek@eposta.com" autocomplete="email">
-        <button type="submit">İlk paketimi istiyorum</button>
-      </form>
-      <p class="note">İlk paket %50 indirimli. Listeye katılmak için kart bilgisi gerekmez.</p>
+      <h1>Pazartesi kavrulur, perşembe kapınızda.</h1>
+      <p>Her partiyi Kadıköy'deki atölyemizde kendimiz kavuruyor, 48 saat içinde kargoya veriyoruz. Yandaki eğri bu haftaki Yirgacheffe'nin kavurma kaydı.</p>
     </div>
-    <figure class="bag">
-      <img src="img/kavurma.jpg" alt="Kavurma makinesinin soğutma tepsisinde dönen taze kahve çekirdekleri" width="1000" height="1500">
-      <figcaption><b>Yirgacheffe</b><span>Yasemin, limon, bal · 250 g</span></figcaption>
+    <figure class="chart" style="margin:0">
+      <svg viewBox="0 0 560 330" role="img" aria-label="Kavurma eğrisi: çekirdek sıcaklığı 1:30'da 92 dereceye düşüyor, 9:20'de 196 derecede birinci çatlak, 11:00'de 210 derecede boşaltma.">
+        <defs><pattern id="g" width="40" height="30" patternUnits="userSpaceOnUse"><path d="M40 0H0V30" fill="none" stroke="#D5DECF"/></pattern></defs>
+        <rect x="50" y="10" width="480" height="270" fill="url(#g)"/>
+        <path d="M50 280H530M50 10V280" stroke="#2E1D14" stroke-width="1.5"/>
+        <g class="mono">
+          <text x="44" y="284" text-anchor="end">80°</text><text x="44" y="194" text-anchor="end">140°</text><text x="44" y="104" text-anchor="end">200°</text><text x="44" y="16" text-anchor="end">260°</text>
+          <text x="50" y="300" text-anchor="middle">0:00</text><text x="210" y="300" text-anchor="middle">4:00</text><text x="370" y="300" text-anchor="middle">8:00</text><text x="530" y="300" text-anchor="middle">12:00</text>
+          <text x="290" y="322" text-anchor="middle">dakika</text>
+        </g>
+        <!-- 1 dk = 40px, 1°C = 1.5px; y = 280 - (T-80)*1.5 -->
+        <path class="ror" d="M110 70 C170 110 250 150 330 175 S 450 205 490 215"/>
+        <path class="curve" d="M50 70 C60 160 80 250 110 262 C150 270 200 225 250 190 C300 158 350 130 400 113 C440 102 470 96 490 85"/>
+        <g class="mark m1">
+          <circle cx="423" cy="104" r="6" fill="#fff" stroke="#C8361F" stroke-width="3"/>
+          <text x="410" y="80" class="mono" text-anchor="end" style="fill:#2E1D14">1. çatlak 9:20</text>
+        </g>
+        <g class="mark m2">
+          <circle cx="490" cy="85" r="6" fill="#C8361F"/>
+          <text x="490" y="60" class="mono" text-anchor="end" style="fill:#2E1D14">boşaltma 11:00</text>
+        </g>
+      </svg>
+      <figcaption>Kırmızı: çekirdek sıcaklığı. Yeşil kesikli: dakikadaki sıcaklık artışı. Parti #148, 24 Kasım.</figcaption>
     </figure>
   </section>
 </div>
-<section class="beans"><div class="wrap">
-  <h2>Tadı neden farklı</h2>
-  <div class="list">
-    <div><h3>Siparişe göre kavrulur</h3><p>Sadece o hafta sipariş edilen kadarını kavuruyoruz, raflarda bekleyen paket olmuyor.</p></div>
-    <div><h3>Çiftliği belli</h3><p>Her pakette çiftliğin adı, rakımı ve hasat ayı yazar.</p></div>
-    <div><h3>İstediğiniz gibi öğütülür</h3><p>Çekirdek halinde ya da espresso, filtre, French press veya cezve için öğütülmüş.</p></div>
+
+<div class="strip">
+  <img src="img/kavurma.jpg" alt="Kavurma makinesinin soğutma tepsisinde dönen taze kahve çekirdekleri" width="1000" height="1500" loading="lazy">
+  <div class="facts">
+    <div><h3>Siparişe göre kavrulur</h3><p>Sadece o hafta sipariş edilen kadarını kavuruyoruz. Rafta bekleyen paket yok.</p></div>
+    <div><h3>Kavurma tarihi pakette</h3><p>Her pakette parti numarası ve kavurma günü yazar. En iyi tadı 4. ile 21. gün arası verir.</p></div>
+    <div><h3>Size göre öğütülür</h3><p>Çekirdek halinde ya da espresso, filtre, French press veya cezve için öğütülmüş.</p></div>
   </div>
-</div></section>
+</div>
+
 <div class="wrap">
-  <section class="plan" id="plans">
-    <h2>Ne kadar kahve içtiğinizi seçin</h2>
-    <div class="table">
+  <section class="calc" id="hesapla" aria-labelledby="calc-h">
+    <h2 id="calc-h">Günde kaç fincan içiyorsunuz?</h2>
+    <p class="sub">Sürgüyü kaydırın, size uygun abonelik hesaplansın. Bir fincan için 15 g kahve hesaplıyoruz.</p>
+    <div class="meter">
+      <div>
+        <label for="cups" class="sr">Günlük fincan sayısı</label>
+        <div class="cups" id="cupviz" aria-hidden="true"></div>
+        <input type="range" id="cups" min="1" max="8" value="2" step="1">
+        <div class="scale"><span>1 fincan</span><span>8 fincan</span></div>
+      </div>
+      <div class="ticket" aria-live="polite">
+        <dl>
+          <dt>Aylık kahve</dt><dd id="r-g">900 g</dd>
+          <dt>Paket</dt><dd id="r-p">4 × 250 g</dd>
+          <dt>Kargo</dt><dd id="r-k">Haftada bir</dd>
+        </dl>
+        <div class="big"><span>Aylık</span><b id="r-t">1.620 TL</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="origin" aria-labelledby="org-h">
+    <h2 id="org-h">Bu ayın çekirdekleri</h2>
+    <p class="sub">Her kahvenin hangi çiftlikten geldiğini ve nasıl işlendiğini yazıyoruz.</p>
+    <div class="scroll">
     <table>
-      <thead><tr><th>Plan</th><th>Sıklık</th><th>Fiyat</th></tr></thead>
+      <thead><tr><th>Kahve</th><th>Bölge</th><th>Rakım</th><th>İşlem</th><th>Tadı</th></tr></thead>
       <tbody>
-        <tr><td>Tek paket, 250 g</td><td>2 haftada bir</td><td>450 TL</td></tr>
-        <tr><td>İki paket, 500 g</td><td>2 haftada bir</td><td>850 TL</td></tr>
-        <tr><td>Ofis, 1 kg</td><td>Haftada bir</td><td>1.500 TL</td></tr>
+        <tr><td>Yirgacheffe</td><td>Gedeo, Etiyopya</td><td>1.950 m</td><td>Yıkanmış</td><td class="notes">Yasemin, limon, bal</td></tr>
+        <tr><td>Huila</td><td>Pitalito, Kolombiya</td><td>1.700 m</td><td>Yıkanmış</td><td class="notes">Kırmızı elma, karamel</td></tr>
+        <tr><td>Cerrado</td><td>Minas Gerais, Brezilya</td><td>1.100 m</td><td>Doğal</td><td class="notes">Fındık, sütlü çikolata</td></tr>
       </tbody>
     </table>
     </div>
   </section>
-  <footer>Moda Roasters, portfolyo için hazırlanmış örnek bir projedir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a>. İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
+
+  <section class="join" aria-labelledby="join-h">
+    <h2 id="join-h">İlk paketiniz yarı fiyatına</h2>
+    <p class="sub">E-postanızı bırakın, gelecek pazartesi kavrulan partiden ilk paketinizi ayıralım.</p>
+    <form class="sub-f" onsubmit="event.preventDefault();var b=this.querySelector('button');b.textContent='Paketiniz ayrıldı';b.disabled=true;">
+      <label for="email" class="sr">E-posta adresiniz</label>
+      <input id="email" type="email" required placeholder="ornek@eposta.com" autocomplete="email">
+      <button type="submit">Paketimi ayır</button>
+    </form>
+    <p class="note">Kart bilgisi istemiyoruz. İstediğiniz zaman durdurabilir veya iptal edebilirsiniz.</p>
+  </section>
+
+  <footer>Moda Roasters, portfolyo için hazırlanmış örnek bir projedir. Fotoğraf: <a href="https://unsplash.com">Unsplash</a>. İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
 </div>
+
+<script>
+(function(){
+  var r=document.getElementById('cups'),viz=document.getElementById('cupviz');
+  function tr(n){return n.toLocaleString('tr-TR')}
+  function update(){
+    var c=+r.value, grams=c*15*30, bags=Math.max(2,Math.ceil(grams/250));
+    var per=bags>=6?405:bags>=4?430:450, total=bags*per;
+    var ship=bags>=6?'Haftada bir':bags>=3?'Haftada bir':'2 haftada bir';
+    document.getElementById('r-g').textContent=tr(grams)+' g';
+    document.getElementById('r-p').textContent=bags+' × 250 g';
+    document.getElementById('r-k').textContent=ship;
+    document.getElementById('r-t').textContent=tr(total)+' TL';
+    viz.innerHTML=new Array(c+1).join('<span class="cup"></span>');
+    r.setAttribute('aria-valuetext',c+' fincan');
+  }
+  r.addEventListener('input',update);update();
+})();
+</script>
 </body>
 </html>

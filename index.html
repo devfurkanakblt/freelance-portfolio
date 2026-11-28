@@ -59,18 +59,8 @@
   }
 
   .work h2,.how h2{font:800 clamp(1.75rem,4vw,2.75rem)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;margin:0 0 24px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:20px}
-  .piece{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;
     text-decoration:none;color:inherit;display:flex;flex-direction:column}
-  .piece .thumb{aspect-ratio:16/10;background:var(--line);display:grid;place-items:center;
     font:600 1rem "Bricolage Grotesque",sans-serif;color:var(--slate)}
-  .piece .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .piece .thumb.code{background:#14161A;place-items:center start;padding:0 20px}
-  .piece .thumb.code pre{margin:0;color:#9FE6A0;font:500 .8125rem/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap}
-  .piece .body{padding:16px 18px 20px}
-  .piece h3{margin:0 0 4px;font:600 1.1875rem/1.3 "Bricolage Grotesque",sans-serif}
-  .piece p{margin:0;color:var(--slate);font-size:.9375rem}
-  .piece:hover h3{color:var(--cobalt)}
 
   .how{margin:96px 0}
   .how ol{margin:0;padding:0;list-style:none;display:grid;gap:20px;
@@ -86,6 +76,24 @@
     .price b{transition:transform .2s}
     .row:hover .price b{transform:rotate(0) scale(1.06)}
   }
+
+  .work{margin:8px 0 72px}
+  .work .hint{color:var(--slate);max-width:38rem;margin:-12px 0 28px}
+  .phones{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;margin:0 -4px}
+  .phone{flex:0 0 252px;margin:0;scroll-snap-align:start}
+  .screen{width:252px;height:520px;border:10px solid #14161A;border-radius:34px;overflow:hidden;background:#fff;position:relative;
+    box-shadow:0 0 0 2px var(--line)}
+  .screen::before{content:"";position:absolute;top:8px;left:50%;width:64px;height:16px;margin-left:-32px;background:#14161A;border-radius:10px;z-index:2}
+  .screen iframe{border:0;width:375px;height:780px;transform:scale(.6187);transform-origin:0 0;display:block}
+  .phone figcaption{margin-top:14px;color:var(--slate);font-size:.9375rem}
+  .phone figcaption b{display:block;color:var(--ink);font:600 1.1875rem/1.3 "Bricolage Grotesque",sans-serif}
+  @media(min-width:900px){.phones{overflow:visible;justify-content:space-between}.phone{flex:0 1 252px}}
+  .term{display:grid;gap:16px;margin-top:28px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:18px}
+  @media(min-width:720px){.term{grid-template-columns:auto 1fr;align-items:center}}
+  .term pre{margin:0;background:#14161A;color:#9FE6A0;font:500 .8125rem/1.7 ui-monospace,Consolas,monospace;padding:14px 18px;border-radius:6px;white-space:pre-wrap}
+  .term b{display:block;font:600 1.1875rem/1.3 "Bricolage Grotesque",sans-serif}
+  .term span{color:var(--slate)}
+  .term:hover b{color:var(--cobalt)}
 </style>
 </head>
 <body>
@@ -102,6 +110,32 @@
       <a class="btn" href="#work">İşlerimi gör</a>
       <a class="btn ghost" href="https://github.com/devfurkanakblt">GitHub</a>
     </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Son işler</h2>
+    <p class="hint">Bunlar ekran görüntüsü değil, çalışan siteler. Telefonların içinde kaydırıp butonlara dokunabilirsiniz.</p>
+    <div class="phones">
+      <figure class="phone">
+        <div class="screen"><iframe src="samples/berber-demo/" title="Berber sitesi örneği" loading="lazy"></iframe></div>
+        <figcaption><b>Berber</b>Fiyatlar aynada, randevu seçilip WhatsApp'tan gönderiliyor. <a href="samples/berber-demo/">Tam ekran aç</a></figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="screen"><iframe src="samples/kafe-demo/" title="Kafe ve pastane sitesi örneği" loading="lazy"></iframe></div>
+        <figcaption><b>Kafe ve pastane</b>Vitrin fiyat kartları, canlı açık/kapalı bilgisi, pasta sipariş kutusu. <a href="samples/kafe-demo/">Tam ekran aç</a></figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="screen"><iframe src="samples/landing-roastery/" title="Kahve kavurma evi sitesi örneği" loading="lazy"></iframe></div>
+        <figcaption><b>Kahve kavurma evi</b>Kavurma eğrisi, fincan sayısına göre abonelik hesaplayıcı. <a href="samples/landing-roastery/">Tam ekran aç</a></figcaption>
+      </figure>
+    </div>
+    <a class="term" href="https://github.com/devfurkanakblt/price-tracker-scraper">
+      <pre aria-hidden="true">$ python tracker.py
+✓ 24 ürün tarandı
+↓ Kulaklık  1.299 → 1.099 TL
+✓ fiyatlar.csv kaydedildi</pre>
+      <span><b>Fiyat takip botu (Python)</b>Ürün fiyatlarını CSV dosyasına toplayıp düşüşleri işaretleyen betik. Kodu GitHub'da.</span>
+    </a>
   </section>
 
   <section class="menu" aria-labelledby="menu-h">
@@ -133,30 +167,6 @@
     </div>
   </section>
 
-  <section class="work" id="work">
-    <h2>Son işler</h2>
-    <div class="grid">
-      <a class="piece" href="samples/berber-demo/">
-        <div class="thumb"><img src="img/berber.jpg" alt="Berber salonu: deri koltuklar, aynalar ve tuğla duvar" width="800" height="532" loading="lazy"></div>
-        <div class="body"><h3>Berber sitesi, WhatsApp randevulu</h3><p>Fiyat listesi, çalışma saatleri, harita ve sabit "WhatsApp'tan randevu al" butonu.</p></div>
-      </a>
-      <a class="piece" href="samples/kafe-demo/">
-        <div class="thumb"><img src="img/kafe.jpg" alt="Kafe vitrininde cam fanuslar altında pastalar" width="800" height="533" loading="lazy"></div>
-        <div class="body"><h3>Kafe ve pastane sitesi</h3><p>Menü, günlük açık saatler ve WhatsApp'tan özel pasta siparişi.</p></div>
-      </a>
-      <a class="piece" href="samples/landing-roastery/">
-        <div class="thumb"><img src="img/kahve.jpg" alt="Kahve kavurma makinesinde taze çekirdekler" width="800" height="533" loading="lazy"></div>
-        <div class="body"><h3>Kahve kavurma evi, abonelik sayfası</h3><p>Abonelik formu ve plan tablosu olan tek sayfalık satış sitesi.</p></div>
-      </a>
-      <a class="piece" href="https://github.com/devfurkanakblt/price-tracker-scraper">
-        <div class="thumb code" aria-hidden="true"><pre>$ python tracker.py
-✓ 24 ürün tarandı
-↓ Kulaklık  1.299 → 1.099 TL
-✓ fiyatlar.csv kaydedildi</pre></div>
-        <div class="body"><h3>Fiyat takip botu (Python)</h3><p>Ürün fiyatlarını CSV dosyasına toplayan ve düşüşleri işaretleyen betik.</p></div>
-      </a>
-    </div>
-  </section>
 
   <section class="how" aria-labelledby="how-h">
     <h2 id="how-h">Sipariş nasıl ilerliyor</h2>

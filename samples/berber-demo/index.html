@@ -4,87 +4,219 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makas &amp; Ustura — Erkek Kuaförü, Kadıköy</title>
-<meta name="description" content="Kadıköy'de saç kesimi, sakal tıraşı ve bakım. WhatsApp'tan hemen randevu alın.">
+<meta name="description" content="Kadıköy'de saç kesimi, sakal tıraşı ve bakım. Hizmetinizi ve saatinizi seçin, randevunuzu WhatsApp'tan gönderin.">
 <link rel="preload" as="image" href="img/salon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#1B2433;--brass:#C89B4B;--chalk:#F6F4EF;--steel:#6B7484;--line:#E2DED5;--wa:#1FAF55}
+  :root{
+    --tile:#D6E6DC;   /* eski berber fayansı */
+    --tile-2:#C3D9CB;
+    --oxblood:#7A1F2B;
+    --gold:#C99A3A;
+    --ink:#16201C;
+    --white:#FFFFFF;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--chalk);color:var(--navy);font:400 1.0625rem/1.6 Karla,system-ui,sans-serif;padding-bottom:84px}
-  a:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
-  .wrap{max-width:46rem;margin:0 auto;padding:0 16px}
-  .hero{background:var(--navy) url(img/salon.jpg) center/cover no-repeat;color:var(--chalk);padding:120px 0 36px;position:relative}
-  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,36,51,.25) 0%,rgba(27,36,51,.92) 62%)}
-  .hero .wrap{position:relative}
-  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .gallery figure{margin:0}
-  .gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}
-  .gallery figcaption{font-size:.875rem;color:var(--steel);margin-top:6px}
-  .hero small{color:var(--brass);font-weight:600;font-size:1rem}
-  h1{font:700 clamp(2.75rem,12vw,4.5rem)/.95 Oswald,sans-serif;margin:8px 0 14px;text-transform:uppercase}
-  .hero p{margin:0;max-width:30rem;color:#D6DAE2}
-  .stars{margin-top:18px;font-weight:600}
-  .stars b{color:var(--brass)}
-  h2{font:700 1.75rem/1.1 Oswald,sans-serif;text-transform:uppercase;margin:44px 0 14px}
-  .price li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
-  ul{list-style:none;margin:0;padding:0}
-  .price span{color:var(--steel);font-size:.9375rem;display:block}
-  .price b{font:700 1.25rem Oswald,sans-serif;white-space:nowrap}
-  .info{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
-  .info div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-  .info h3{margin:0 0 6px;font:500 1.125rem Oswald,sans-serif;text-transform:uppercase}
-  .info p{margin:0;color:var(--steel)}
-  .info a{color:var(--navy);font-weight:600}
-  .reviews blockquote{margin:0 0 16px;padding:0 0 0 14px;border-left:3px solid var(--brass)}
-  .reviews cite{display:block;color:var(--steel);font-style:normal;font-size:.9375rem;margin-top:4px}
-  footer{margin:48px 0 24px;color:var(--steel);font-size:.875rem}
-  .book{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(246,244,239,.96);border-top:1px solid var(--line)}
-  .book a{display:block;max-width:46rem;margin:0 auto;text-align:center;background:var(--wa);color:#fff;
-    font:700 1.125rem Karla,sans-serif;padding:16px;border-radius:10px;text-decoration:none}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;color:var(--ink);font:400 1.0625rem/1.55 Archivo,system-ui,sans-serif;
+    background-color:var(--tile);
+    background-image:linear-gradient(var(--tile-2) 1px,transparent 1px),linear-gradient(90deg,var(--tile-2) 1px,transparent 1px);
+    background-size:44px 44px}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--oxblood);outline-offset:3px}
+
+  /* Berber direği: sayfanın sol kenarında */
+  .pole{position:fixed;top:0;bottom:0;left:0;width:14px;z-index:5;
+    background:repeating-linear-gradient(-45deg,var(--oxblood) 0 14px,var(--white) 14px 28px,#24427A 28px 42px,var(--white) 42px 56px);
+    background-size:100% 158px;border-right:2px solid var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .pole{animation:spin 4s linear infinite}
+    @keyframes spin{to{background-position:0 158px}}
+  }
+
+  .page{max-width:62rem;margin:0 auto;padding:0 18px 0 32px}
+  @media(min-width:760px){.page{padding:0 40px 0 56px}}
+
+  header.sign{padding:28px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+  .sign h1{margin:0;font:400 clamp(2.4rem,9vw,4.6rem)/.9 "Alfa Slab One",serif;color:var(--oxblood);letter-spacing:.01em}
+  .sign h1 span{display:block;font:700 1rem/1 Archivo,sans-serif;color:var(--ink);letter-spacing:.02em;margin-top:10px}
+  .sign p{margin:0;font-weight:500}
+
+  /* Ayna: hero. Fiyatlar aynaya yaldızla yazılmış */
+  .mirror{position:relative;margin:18px 0 0;border-radius:999px 999px 22px 22px;overflow:hidden;
+    border:10px solid var(--ink);box-shadow:0 0 0 3px var(--gold) inset;min-height:540px;
+    background:#1b1b1b url(img/salon.jpg) center 30%/cover no-repeat;color:var(--white)}
+  .mirror::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,14,12,.2) 0%,rgba(10,14,12,.62) 38%,rgba(10,14,12,.86) 100%)}
+  .mirror::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 42%,transparent 50%)}
+  .gilt{position:relative;padding:150px 26px 30px;max-width:34rem;margin:0 auto}
+  .gilt h2{font:400 clamp(1.6rem,6vw,2.3rem)/1 "Alfa Slab One",serif;text-align:center;margin:0 0 18px;
+    color:var(--gold);text-shadow:0 1px 0 #6d4f12,0 2px 6px rgba(0,0,0,.6)}
+  .gilt ul{list-style:none;margin:0;padding:0}
+  .gilt li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;padding:9px 0}
+  .gilt li::after{content:"";grid-column:2;grid-row:1;border-bottom:2px dotted rgba(201,154,58,.6);transform:translateY(-4px)}
+  .gilt .n{grid-column:1;grid-row:1;font:700 1.125rem Archivo,sans-serif}
+  .gilt .n small{display:block;font-weight:400;font-size:.875rem;color:#cfd8d3}
+  .gilt .p{grid-column:3;grid-row:1;font:400 1.25rem "Alfa Slab One",serif;color:var(--gold)}
+  .gilt .rate{margin:18px 0 0;text-align:center;font-size:.9375rem;color:#e6ebe8}
+
+  /* Randevu kurucu */
+  .book{margin:44px 0 0;background:var(--white);border:3px solid var(--ink);border-radius:6px;padding:22px 20px 24px;
+    box-shadow:8px 8px 0 var(--oxblood)}
+  .book h2{margin:0 0 4px;font:400 1.75rem/1.1 "Alfa Slab One",serif;color:var(--oxblood)}
+  .book > p{margin:0 0 18px}
+  fieldset{border:0;margin:0 0 18px;padding:0}
+  legend{font-weight:700;margin-bottom:8px;padding:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips label{display:inline-block;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;cursor:pointer;font-weight:500;background:var(--white)}
+  .chips input:checked + label{background:var(--ink);color:var(--white)}
+  .chips input:focus-visible + label{outline:3px solid var(--oxblood);outline-offset:2px}
+  .chips input:disabled + label{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+  .summary{border-top:2px dashed var(--ink);padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .summary output{font-weight:500}
+  .wa{display:inline-block;background:#1FAF55;color:var(--white);text-decoration:none;font-weight:700;padding:14px 20px;border-radius:6px;border:2px solid var(--ink)}
+  .wa[aria-disabled="true"]{background:#9aa7a0;pointer-events:none}
+
+  .shop{display:grid;gap:18px;margin:44px 0 0}
+  @media(min-width:760px){.shop{grid-template-columns:1.2fr 1fr}}
+  .shop figure{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .shop img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block;border:3px solid var(--ink);border-radius:6px}
+  .card{background:var(--white);border:3px solid var(--ink);border-radius:6px;padding:20px}
+  .card h3{margin:0 0 6px;font:400 1.25rem "Alfa Slab One",serif;color:var(--oxblood)}
+  .card p{margin:0 0 14px}
+  .card p:last-child{margin:0}
+  .card a{font-weight:700}
+  .hours{width:100%;border-collapse:collapse;margin-bottom:14px}
+  .hours td{padding:4px 0}
+  .hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .hours tr.today td{font-weight:700;color:var(--oxblood)}
+
+  .quotes{margin:44px 0 0;display:grid;gap:16px}
+  @media(min-width:760px){.quotes{grid-template-columns:1fr 1fr}}
+  .quotes blockquote{margin:0;font:400 1.375rem/1.25 "Alfa Slab One",serif;color:var(--ink)}
+  .quotes cite{display:block;margin-top:8px;font:500 .9375rem Archivo,sans-serif;font-style:normal;color:#3d4a44}
+  footer{margin:48px 0 0;padding:20px 0 32px;border-top:3px solid var(--ink);font-size:.875rem}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <small>Kadıköy · 2014'ten beri</small>
-  <h1>Makas &amp; Ustura</h1>
-  <p>Saç kesimi, sakal tıraşı ve bakım. Randevunuzu WhatsApp'tan 30 saniyede alın, sıra beklemeyin.</p>
-  <p class="stars"><b>★ 4,9</b> · Google'da 340+ yorum</p>
-</div></header>
+<div class="pole" aria-hidden="true"></div>
+<div class="page">
+  <header class="sign">
+    <h1>Makas &amp; Ustura<span>Erkek kuaförü, Kadıköy. 2014'ten beri.</span></h1>
+    <p>Caferağa Mah., Kadıköy</p>
+  </header>
 
-<main class="wrap">
-  <h2>Fiyatlar</h2>
-  <ul class="price">
-    <li><div>Saç kesimi<span>Yıkama ve fön dahil</span></div><b>450 TL</b></li>
-    <li><div>Sakal tıraşı<span>Sıcak havlu ile</span></div><b>250 TL</b></li>
-    <li><div>Saç + sakal<span>En çok tercih edilen</span></div><b>600 TL</b></li>
-    <li><div>Çocuk kesimi<span>12 yaş altı</span></div><b>300 TL</b></li>
-    <li><div>Cilt bakımı<span>Maske ve buhar</span></div><b>400 TL</b></li>
-  </ul>
+  <section class="mirror" aria-labelledby="fiyat">
+    <div class="gilt">
+      <h2 id="fiyat">Fiyat tarifesi</h2>
+      <ul>
+        <li><span class="n">Saç kesimi<small>Yıkama ve fön dahil</small></span><span class="p">450 TL</span></li>
+        <li><span class="n">Sakal tıraşı<small>Sıcak havlu, ustura</small></span><span class="p">250 TL</span></li>
+        <li><span class="n">Saç + sakal<small>En çok tercih edilen</small></span><span class="p">600 TL</span></li>
+        <li><span class="n">Çocuk kesimi<small>12 yaş altı</small></span><span class="p">300 TL</span></li>
+        <li><span class="n">Cilt bakımı<small>Buhar ve maske</small></span><span class="p">400 TL</span></li>
+      </ul>
+      <p class="rate">Google'da 4,9 puan, 340'tan fazla yorum</p>
+    </div>
+  </section>
 
-  <h2>Salonumuz</h2>
-  <div class="gallery">
-    <figure><img src="img/kesim.jpg" alt="Berber makine ile saç kesiyor" width="900" height="600" loading="lazy"><figcaption>Makine ve makas kesim</figcaption></figure>
-    <figure><img src="img/sakal.jpg" alt="Koltukta sakal tıraşı olan müşteri" width="900" height="600" loading="lazy"><figcaption>Sıcak havlu ile sakal tıraşı</figcaption></figure>
-  </div>
+  <section class="book" aria-labelledby="randevu">
+    <h2 id="randevu">Randevu al</h2>
+    <p>Hizmeti, günü ve saati seçin. Mesajınız hazır olarak WhatsApp'ta açılır.</p>
+    <form id="f">
+      <fieldset><legend>Hizmet</legend><div class="chips" id="svc"></div></fieldset>
+      <fieldset><legend>Gün</legend><div class="chips" id="day"></div></fieldset>
+      <fieldset><legend>Saat</legend><div class="chips" id="time"></div></fieldset>
+      <div class="summary">
+        <output id="out" aria-live="polite">Önce bir hizmet seçin.</output>
+        <a class="wa" id="wa" href="#" aria-disabled="true">WhatsApp'tan gönder</a>
+      </div>
+    </form>
+  </section>
 
-  <h2>Bizi bulun</h2>
-  <div class="info">
-    <div><h3>Adres</h3><p>Örnek Sok. No: 12, Caferağa Mah., Kadıköy / İstanbul<br><a href="https://maps.google.com/?q=Kadıköy+İstanbul">Yol tarifi al</a></p></div>
-    <div><h3>Saatler</h3><p>Pazartesi–Cumartesi 10:00–21:00<br>Pazar 11:00–18:00</p></div>
-    <div><h3>İletişim</h3><p><a href="tel:+900000000000">0 (216) 000 00 00</a><br><a href="https://instagram.com/">Instagram</a></p></div>
-  </div>
+  <section class="shop" aria-label="Salon ve iletişim">
+    <figure>
+      <img src="img/kesim.jpg" alt="Berber makine ile ense alıyor" width="900" height="600" loading="lazy">
+      <img src="img/sakal.jpg" alt="Koltukta sakal tıraşı olan müşteri" width="900" height="600" loading="lazy">
+    </figure>
+    <div class="card">
+      <h3>Çalışma saatleri</h3>
+      <table class="hours" id="hours">
+        <tr data-d="1"><td>Pazartesi</td><td>10:00–21:00</td></tr>
+        <tr data-d="2"><td>Salı</td><td>10:00–21:00</td></tr>
+        <tr data-d="3"><td>Çarşamba</td><td>10:00–21:00</td></tr>
+        <tr data-d="4"><td>Perşembe</td><td>10:00–21:00</td></tr>
+        <tr data-d="5"><td>Cuma</td><td>10:00–21:00</td></tr>
+        <tr data-d="6"><td>Cumartesi</td><td>10:00–21:00</td></tr>
+        <tr data-d="0"><td>Pazar</td><td>11:00–18:00</td></tr>
+      </table>
+      <h3>Adres</h3>
+      <p>Örnek Sok. No: 12, Caferağa Mah., Kadıköy / İstanbul<br><a href="https://maps.google.com/?q=Caferağa+Kadıköy+İstanbul">Haritada aç</a> · <a href="tel:+900000000000">Ara</a></p>
+    </div>
+  </section>
 
-  <h2>Müşterilerimiz ne diyor</h2>
-  <div class="reviews">
-    <blockquote>"Yıllardır başka yere gitmiyorum. Randevu saatinde alınıyorsunuz, bekleme yok."<cite>Google yorumu</cite></blockquote>
-    <blockquote>"Sakal tıraşı efsane, sıcak havlu detayı çok iyi."<cite>Google yorumu</cite></blockquote>
-  </div>
+  <section class="quotes" aria-label="Müşteri yorumları">
+    <blockquote>"Randevu saatinde koltuğa oturuyorsunuz, bekleme yok."<cite>Google yorumu</cite></blockquote>
+    <blockquote>"Sıcak havlu ile sakal tıraşı, haftanın en iyi yarım saati."<cite>Google yorumu</cite></blockquote>
+  </section>
 
-  <footer>Bu sayfa bir örnek tasarımdır; işletme adı, adres ve telefon temsilidir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a>.<br> İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
-</main>
+  <footer>Bu sayfa bir örnek tasarımdır; işletme adı, adres ve telefon temsilidir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a>.<br>İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
+</div>
 
-<div class="book"><a href="https://wa.me/900000000000?text=Merhaba%2C%20randevu%20almak%20istiyorum.">WhatsApp'tan randevu al</a></div>
+<script>
+(function(){
+  var PHONE='900000000000';
+  var services=['Saç kesimi','Sakal tıraşı','Saç + sakal','Çocuk kesimi','Cilt bakımı'];
+  var gunler=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  // İstanbul saatine göre şimdi
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));
+  function chip(box,name,val,text,i){
+    var id=name+i;
+    box.insertAdjacentHTML('beforeend','<input type="radio" name="'+name+'" id="'+id+'" value="'+val+'"><label for="'+id+'">'+text+'</label>');
+  }
+  var svc=document.getElementById('svc'),day=document.getElementById('day'),time=document.getElementById('time');
+  services.forEach(function(s,i){chip(svc,'svc',s,s,i)});
+  for(var i=0;i<6;i++){
+    var d=new Date(now);d.setDate(now.getDate()+i);
+    var label=i===0?'Bugün':i===1?'Yarın':gunler[d.getDay()];
+    var full=d.getDate()+' '+['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][d.getMonth()]+' '+gunler[d.getDay()];
+    chip(day,'day',i+'|'+full,label,i);
+  }
+  function drawTimes(){
+    time.innerHTML='';
+    var sel=document.querySelector('input[name=day]:checked');
+    var off=sel?+sel.value.split('|')[0]:0;
+    var d=new Date(now);d.setDate(now.getDate()+off);
+    var sunday=d.getDay()===0, open=sunday?11:10, close=sunday?18:21;
+    for(var h=open;h<close;h++){for(var m=0;m<60;m+=30){
+      var t=(h<10?'0':'')+h+':'+(m?'30':'00');
+      chip(time,'time',t,t,h*2+m/30);
+      if(off===0&&(h<now.getHours()||(h===now.getHours()&&m<=now.getMinutes()))) time.lastElementChild.previousElementSibling.disabled=true;
+    }}
+    if(!time.querySelector('input:not(:disabled)')) time.innerHTML='<p style="margin:0">Bugün için boş saat kalmadı, başka bir gün seçin.</p>';
+  }
+  drawTimes();
+  var out=document.getElementById('out'),wa=document.getElementById('wa');
+  document.getElementById('f').addEventListener('change',function(e){
+    if(e.target.name==='day') drawTimes();
+    var s=document.querySelector('input[name=svc]:checked'),d=document.querySelector('input[name=day]:checked'),t=document.querySelector('input[name=time]:checked');
+    if(!s){out.textContent='Önce bir hizmet seçin.';}
+    else if(!d){out.textContent=s.value+'. Şimdi bir gün seçin.';}
+    else if(!t){out.textContent=s.value+', '+d.value.split('|')[1]+'. Şimdi bir saat seçin.';}
+    var ok=s&&d&&t;
+    if(ok){
+      var when=d.value.split('|')[1]+' saat '+t.value;
+      out.textContent=s.value+', '+when;
+      wa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Merhaba, '+when+' için '+s.value.toLowerCase()+' randevusu almak istiyorum.');
+    }
+    wa.setAttribute('aria-disabled',ok?'false':'true');
+  });
+  var row=document.querySelector('#hours tr[data-d="'+now.getDay()+'"]'); if(row) row.className='today';
+})();
+</script>
 </body>
 </html>
