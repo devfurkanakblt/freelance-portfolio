@@ -211,7 +211,7 @@
     if(ok){
       var when=d.value.split('|')[1]+' saat '+t.value;
       out.textContent=s.value+', '+when;
-      wa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Merhaba, '+when+' için '+s.value.toLowerCase()+' randevusu almak istiyorum.');
+      wa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Merhaba, '+when+' için '+s.value.toLocaleLowerCase('tr-TR')+' randevusu almak istiyorum.');
     }
     wa.setAttribute('aria-disabled',ok?'false':'true');
   });

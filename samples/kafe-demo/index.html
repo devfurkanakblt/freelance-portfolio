@@ -200,7 +200,7 @@
     var total=Math.round(kisi*prices[tat.value]/50)*50;
     fiyat.textContent=tr(total)+' TL';
     var d=tarih.value?new Date(tarih.value+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'}):'';
-    var msg='Merhaba, '+d+' için '+kisi+' kişilik '+tat.value.toLowerCase()+' pasta sipariş etmek istiyorum.'+(yazi.value.trim()?' Üstüne yazı: "'+yazi.value.trim()+'".':'');
+    var msg='Merhaba, '+d+' için '+kisi+' kişilik '+tat.value.toLocaleLowerCase('tr-TR')+' pasta sipariş etmek istiyorum.'+(yazi.value.trim()?' Üstüne yazı: "'+yazi.value.trim()+'".':'');
     send.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
   }
   document.getElementById('minus').onclick=function(){kisi=Math.max(4,kisi-2);update()};

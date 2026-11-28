@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nil Saç Atölyesi — Kadın Kuaförü, Beşiktaş</title>
+<meta name="description" content="Beşiktaş'ta saç kesimi, boya, balyaj ve bakım. Kartelamızdan renginizi seçin, randevunuzu WhatsApp'tan isteyin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFEAF1;    /* salonun lila-gri duvarı */
+    --plum:#3A1D3B;
+    --copper:#B8653A;
+    --ink:#1F1620;
+    --white:#FFFFFF;
+    --line:#D8CFDB;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Albert Sans",system-ui,sans-serif}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+  .wrap{max-width:68rem;margin:0 auto;padding:0 16px}
+  @media(min-width:760px){.wrap{padding:0 40px}}
+
+  .top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:.9375rem}
+  .top b{font:600 1.25rem "Bodoni Moda",serif}
+
+  .intro{display:grid;gap:28px;padding:20px 0 8px;align-items:end}
+  @media(min-width:860px){.intro{grid-template-columns:1.25fr .75fr}}
+  .intro h1{margin:0;font:400 clamp(3.25rem,11vw,7.5rem)/.86 "Bodoni Moda",serif;letter-spacing:-.03em;color:var(--plum)}
+  .intro h1 small{display:block;font:italic 400 clamp(1.25rem,3.4vw,2rem)/1.2 "Bodoni Moda",serif;letter-spacing:0;margin-top:14px;color:var(--ink)}
+  .intro p{margin:0;max-width:26rem}
+  .intro img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:200px 200px 4px 4px}
+  @media(max-width:859px){.intro img{height:340px;aspect-ratio:auto;border-radius:180px 180px 4px 4px}}
+
+  /* Renk kartelası: sayfanın imzası */
+  .kartela{margin:48px 0 0;background:var(--white);border:1px solid var(--line);padding:26px 0 30px}
+  .kartela .head{padding:0 20px}
+  .kartela h2,.menu h2,.visit h2{margin:0 0 6px;font:400 clamp(1.9rem,4.5vw,2.9rem)/1.05 "Bodoni Moda",serif;color:var(--plum)}
+  .kartela .head p{margin:0 0 22px;max-width:36rem}
+  .ring{position:relative;overflow-x:auto;padding:0 20px 10px}
+  .rail{position:relative;display:flex;gap:10px;width:max-content;margin:0 auto;padding-top:18px}
+  .rail::before{content:"";position:absolute;left:-12px;right:-12px;top:6px;height:8px;border-radius:8px;
+    background:linear-gradient(#e4e0e6,#9b95a0 60%,#d6d1d9)}
+  .strand{appearance:none;border:0;padding:0;background:none;cursor:pointer;width:40px;display:flex;flex-direction:column;align-items:center;color:var(--ink);
+    transition:transform .25s cubic-bezier(.3,.7,.4,1)}
+  .strand .tag{display:block;width:40px;background:#f7f5f8;border:1px solid var(--line);border-radius:4px 4px 2px 2px;font:700 .75rem/1 "Albert Sans",sans-serif;padding:6px 0;text-align:center}
+  .strand .hair{display:block;width:30px;height:190px;margin-top:-1px;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 3px,rgba(0,0,0,.10) 3px 4px),
+      linear-gradient(180deg,var(--d) 0%,var(--c) 40%,var(--l) 100%);
+    clip-path:polygon(8% 0,92% 0,100% 78%,62% 100%,50% 92%,38% 100%,0 78%)}
+  .strand[aria-pressed="true"]{transform:translateY(14px)}
+  .strand[aria-pressed="true"] .tag{background:var(--plum);color:var(--white);border-color:var(--plum)}
+  @media (prefers-reduced-motion:reduce){.strand{transition:none}}
+  .pick{margin:8px 20px 0;display:grid;gap:18px;border-top:1px solid var(--line);padding-top:22px}
+  @media(min-width:760px){.pick{grid-template-columns:auto 1fr auto;align-items:center}}
+  .chip{width:72px;height:72px;border-radius:50%;background:var(--c,#6b4a3a);box-shadow:inset 0 -10px 18px rgba(0,0,0,.25),inset 0 8px 14px rgba(255,255,255,.18)}
+  .pick h3{margin:0;font:400 1.75rem/1.1 "Bodoni Moda",serif}
+  .pick h3 span{font:500 1rem "Albert Sans",sans-serif;color:#6a5a6c;margin-left:8px}
+  .pick select{font:inherit;padding:10px 12px;border:1px solid var(--plum);border-radius:4px;background:var(--white);color:var(--ink);margin-top:8px;max-width:100%}
+  .pick label{display:block;font-size:.9375rem;color:#5a4b5c}
+  .go{display:inline-block;text-decoration:none;background:var(--plum);color:var(--white);font-weight:700;padding:14px 22px;border-radius:999px;text-align:center}
+
+  /* Hizmetler: çubuk uzunluğu = süre */
+  .menu{padding:60px 0 20px}
+  .menu > p{margin:0 0 24px;max-width:36rem}
+  .menu ul{list-style:none;margin:0;padding:0}
+  .menu li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .menu li b{font:400 1.375rem/1.2 "Bodoni Moda",serif}
+  .menu li .price{font-weight:700;align-self:start}
+  .menu .dur{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:.875rem;color:#5a4b5c}
+  .menu .dur i{display:block;height:6px;border-radius:6px;background:var(--copper);width:calc(var(--m) / 240 * 70%)}
+
+  .photos{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:40px 0 0}
+  .photos img{width:100%;height:100%;max-height:420px;object-fit:cover;display:block;border-radius:4px}
+
+  .visit{padding:56px 0 24px;display:grid;gap:24px}
+  @media(min-width:760px){.visit{grid-template-columns:1fr 1fr}}
+  .visit p{margin:0 0 10px}
+  .visit a{font-weight:700;color:var(--plum)}
+  footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:.875rem;color:#5a4b5c}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><b>Nil</b><span>Abbasağa, Beşiktaş</span></header>
+
+  <section class="intro">
+    <div>
+      <h1>Nil<small>Saç atölyesi</small></h1>
+      <p style="margin-top:22px">Kesim, boya, balyaj ve bakım. Renginizi aşağıdaki kartelamızdan seçin, size uygun işlemi ve süreyi birlikte belirleyelim.</p>
+    </div>
+    <img src="img/ombre.jpg" alt="Kuaför, dalgalı ombre saçı elinde inceliyor" width="1100" height="1131">
+  </section>
+
+  <section class="kartela" aria-labelledby="kar-h">
+    <div class="head">
+      <h2 id="kar-h">Renk kartelası</h2>
+      <p>Salondaki kartelamızın aynısı. Bir tutama dokunun, işlemi seçin ve randevu isteğinizi gönderin.</p>
+    </div>
+    <div class="ring"><div class="rail" id="rail" role="group" aria-label="Saç renkleri"></div></div>
+    <div class="pick">
+      <div class="chip" id="chip" aria-hidden="true"></div>
+      <div>
+        <h3 id="cname">Çikolata kahve <span>6.7</span></h3>
+        <label for="islem">İşlem</label>
+        <select id="islem">
+          <option value="Dip boya|1400">Dip boya · 1.400 TL'den</option>
+          <option value="Tüm boya|2200">Tüm boya · 2.200 TL'den</option>
+          <option value="Balyaj|4500">Balyaj · 4.500 TL'den</option>
+          <option value="Ombre|3800">Ombre · 3.800 TL'den</option>
+        </select>
+      </div>
+      <a class="go" id="go" href="#">Randevu iste</a>
+    </div>
+  </section>
+
+  <section class="menu" aria-labelledby="menu-h">
+    <h2 id="menu-h">Hizmetler ve süreler</h2>
+    <p>Çizgi ne kadar uzunsa işlem o kadar uzun sürer. Gününüzü buna göre planlayabilirsiniz.</p>
+    <ul>
+      <li><b>Kesim ve fön</b><span class="price">900 TL</span><span class="dur" style="--m:45"><i></i>45 dakika</span></li>
+      <li><b>Fön</b><span class="price">450 TL</span><span class="dur" style="--m:30"><i></i>30 dakika</span></li>
+      <li><b>Dip boya</b><span class="price">1.400 TL'den</span><span class="dur" style="--m:90"><i></i>1,5 saat</span></li>
+      <li><b>Balyaj</b><span class="price">4.500 TL'den</span><span class="dur" style="--m:210"><i></i>3,5 saat</span></li>
+      <li><b>Keratin bakım</b><span class="price">3.200 TL'den</span><span class="dur" style="--m:150"><i></i>2,5 saat</span></li>
+      <li><b>Gelin ve nişan saçı</b><span class="price">3.500 TL</span><span class="dur" style="--m:120"><i></i>2 saat, deneme dahil</span></li>
+    </ul>
+    <div class="photos">
+      <img src="img/salon.jpg" alt="Kemerli aynaları ve koltuklarıyla aydınlık kuaför salonu" width="1400" height="934" loading="lazy">
+      <img src="img/sarisin.jpg" alt="Kuaför, uzun sarı saçı topuz için hazırlıyor" width="800" height="1200" loading="lazy">
+    </div>
+  </section>
+
+  <section class="visit" aria-labelledby="vis-h">
+    <div>
+      <h2 id="vis-h">Salonumuz</h2>
+      <p>Örnek Sok. No: 4, Abbasağa Mah., Beşiktaş / İstanbul</p>
+      <p><a href="https://maps.google.com/?q=Abbasağa+Beşiktaş+İstanbul">Haritada aç</a> · <a href="tel:+900000000000">0 (212) 000 00 00</a></p>
+    </div>
+    <div>
+      <p>Salı–Cumartesi 10:00–20:00<br>Pazar 11:00–17:00<br>Pazartesi kapalı</p>
+    </div>
+  </section>
+
+  <footer>Bu sayfa bir örnek tasarımdır; işletme adı, adres ve telefon temsilidir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a>.<br>İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
+</div>
+
+<script>
+(function(){
+  var PHONE='900000000000';
+  // [numara, ad, koyu, orta, açık]
+  var shades=[
+    ['1.0','Siyah','#0b0a0a','#1c1918','#2e2926'],
+    ['4.0','Kahve','#1f140f','#3b2619','#5a3d2a'],
+    ['5.3','Altın kahve','#2c1a0e','#5a3a1c','#8a6233'],
+    ['6.7','Çikolata kahve','#2a170f','#5b3322','#80503a'],
+    ['5.62','Vişne','#2a0a10','#5e1626','#8c2c3d'],
+    ['6.46','Bakır kızıl','#4a1a0a','#93401c','#c4692f'],
+    ['7.1','Küllü kumral','#3d3328','#76695a','#a1937f'],
+    ['8.3','Bal sarısı','#6b4a22','#b48a4c','#dbb878'],
+    ['9.1','Küllü sarı','#8a7c64','#c9bd9f','#e8dfc8'],
+    ['10.0','Platin','#b7ad98','#e5dfcf','#f8f5ec']
+  ];
+  var rail=document.getElementById('rail'),chip=document.getElementById('chip'),cname=document.getElementById('cname'),
+      islem=document.getElementById('islem'),go=document.getElementById('go'),cur=3;
+  shades.forEach(function(s,i){
+    var b=document.createElement('button');b.type='button';b.className='strand';
+    b.style.setProperty('--d',s[2]);b.style.setProperty('--c',s[3]);b.style.setProperty('--l',s[4]);
+    b.setAttribute('aria-label',s[1]+', '+s[0]);b.setAttribute('aria-pressed',i===cur?'true':'false');
+    b.innerHTML='<span class="tag">'+s[0]+'</span><span class="hair"></span>';
+    b.onclick=function(){cur=i;update()};
+    rail.appendChild(b);
+  });
+  function update(){
+    var s=shades[cur];
+    [].forEach.call(rail.children,function(b,i){b.setAttribute('aria-pressed',i===cur?'true':'false')});
+    chip.style.setProperty('--c',s[3]);
+    cname.innerHTML=s[1]+' <span>'+s[0]+'</span>';
+    var is=islem.value.split('|')[0];
+    go.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Merhaba, '+s[0]+' '+s[1].toLocaleLowerCase('tr-TR')+' renginde '+is.toLocaleLowerCase('tr-TR')+' için randevu almak istiyorum. Uygun gün ve saatleri yazar mısınız?');
+  }
+  islem.addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

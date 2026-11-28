@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ağaçaltı Meyhanesi — Kadıköy</title>
+<meta name="description" content="Kadıköy çarşısında meze, mevsim balığı ve fasıl. Mezelerinizi tepsiden seçin, masanızı WhatsApp'tan ayırtın.">
+<link rel="preload" as="image" href="img/salon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bottle:#12332B;   /* rakı şişesi yeşili */
+    --bottle-2:#1B4539;
+    --lamp:#F2C14E;     /* masa lambası */
+    --plate:#F7F5EF;
+    --pepper:#B23A2B;
+    --tray:#B9B7AE;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bottle);color:var(--plate);font:400 1.0625rem/1.6 "Inter Tight",system-ui,sans-serif}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+  .wrap{max-width:72rem;margin:0 auto;padding:0 16px}
+  @media(min-width:760px){.wrap{padding:0 40px}}
+
+  .hero{display:grid;gap:28px;padding:36px 0 56px;align-items:center}
+  @media(min-width:900px){.hero{grid-template-columns:1.2fr .8fr}}
+  .hero h1{margin:0;font:400 clamp(3.5rem,12vw,8rem)/.85 "Instrument Serif",serif;color:var(--lamp);letter-spacing:-.02em}
+  .hero h1 span{display:block;font-style:italic;color:var(--plate);font-size:.5em;margin-top:10px}
+  .hero p{max-width:30rem;margin:22px 0 0;color:#d7e2dc}
+  .tonight{display:inline-flex;gap:10px;align-items:center;margin-top:22px;border:1px solid rgba(242,193,78,.5);border-radius:999px;padding:8px 14px;font-weight:500}
+  .tonight::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lamp);box-shadow:0 0 10px var(--lamp)}
+  .hero figure{margin:0}
+  .hero img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px}
+  @media(max-width:899px){.hero img{aspect-ratio:4/3}}
+
+  /* Meze tepsisi + adisyon */
+  .order{background:var(--bottle-2);padding:56px 0}
+  h2{margin:0 0 6px;font:400 clamp(2.2rem,5vw,3.5rem)/1 "Instrument Serif",serif;color:var(--lamp)}
+  .lead{margin:0 0 28px;max-width:36rem;color:#d7e2dc}
+  .table{display:grid;gap:32px;align-items:start}
+  @media(min-width:960px){.table{grid-template-columns:1.25fr .75fr}}
+  .tray{border-radius:50%;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto;position:relative;
+    background:radial-gradient(circle at 50% 50%,#d8d6ce 0 60%,#a9a79e 61%,#cfcdc4 64%,#8f8d85 100%);
+    box-shadow:0 18px 40px rgba(0,0,0,.35);display:grid;place-items:center}
+  .plates{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;width:78%}
+  .plate{appearance:none;border:0;cursor:pointer;aspect-ratio:1;border-radius:50%;padding:0;position:relative;
+    background:radial-gradient(circle,var(--plate) 0 64%,#e5e2d8 65% 70%,var(--plate) 71%);
+    box-shadow:0 3px 6px rgba(0,0,0,.25);color:#1d1d1b;font:700 clamp(.6875rem,1.8vw,.875rem)/1.1 "Inter Tight",sans-serif;
+    transition:transform .15s}
+  .plate::before{content:"";position:absolute;inset:19%;border-radius:50%;background:var(--f);box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
+  .plate span{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--plate);padding:3px 7px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .plate .q{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;border-radius:12px;background:var(--pepper);color:#fff;display:none;place-items:center;font-size:.8125rem;bottom:auto;left:auto;transform:none;padding:0 6px}
+  .plate.has .q{display:grid}
+  .plate:active{transform:scale(.96)}
+  @media (prefers-reduced-motion:reduce){.plate{transition:none}}
+
+  .hot{margin-top:40px}
+  .hot h3{margin:0 0 10px;font:400 1.75rem "Instrument Serif",serif;color:var(--plate)}
+  .hot ul{list-style:none;margin:0;padding:0}
+  .hot li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(247,245,239,.15)}
+  .hot li small{display:block;color:#b8c9c1;font-size:.875rem}
+  .hot li b{font-weight:500}
+  .add{appearance:none;border:1px solid var(--lamp);background:transparent;color:var(--lamp);border-radius:999px;width:40px;height:40px;font:700 1.25rem "Inter Tight",sans-serif;cursor:pointer}
+
+  .adisyon{background:#fffdf6;color:#20302a;border-radius:2px;padding:22px 22px 26px;font-family:Kalam,cursive;position:relative;
+    background-image:repeating-linear-gradient(#fffdf6 0 31px,#cfe0ea 31px 32px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  @media(min-width:960px){.adisyon{position:sticky;top:20px}}
+  .adisyon::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
+    background:radial-gradient(circle at 6px 10px,#fffdf6 6px,transparent 6.5px) 0 0/12px 10px repeat-x}
+  .adisyon h3{margin:0 0 4px;font:700 1.5rem/1.3 Kalam,cursive;color:var(--pepper)}
+  .adisyon .empty{margin:0;font-size:1.125rem;line-height:32px;color:#5d6c66}
+  .adisyon ol{list-style:none;margin:0;padding:0;font-size:1.1875rem;line-height:32px}
+  .adisyon li{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center}
+  .adisyon li button{appearance:none;border:0;background:none;color:var(--pepper);font:700 1.125rem Kalam,cursive;cursor:pointer;padding:0 4px}
+  .sum{display:flex;justify-content:space-between;font-size:1.5rem;font-weight:700;border-top:2px solid #20302a;margin-top:6px;padding-top:2px;line-height:36px}
+  .res{font-family:"Inter Tight",sans-serif;margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .res label{display:block;font-size:.8125rem;font-weight:700;margin-bottom:4px}
+  .res select{width:100%;font:inherit;font-size:1rem;padding:9px 10px;border:1.5px solid #20302a;border-radius:4px;background:#fff;color:#20302a}
+  .res .send{grid-column:1/-1;display:block;text-align:center;text-decoration:none;background:var(--bottle);color:var(--lamp);font-weight:700;padding:14px;border-radius:4px}
+  .res p{grid-column:1/-1;margin:0;font-size:.8125rem;color:#5d6c66}
+
+  .photos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;padding:8px 0 0}
+  @media(max-width:700px){.photos{grid-template-columns:1fr 1fr}.photos img:first-child{grid-column:1/-1}}
+  .photos img{width:100%;height:100%;min-height:200px;max-height:360px;object-fit:cover;display:block}
+
+  .info{padding:56px 0 24px;display:grid;gap:24px}
+  @media(min-width:760px){.info{grid-template-columns:repeat(3,1fr)}}
+  .info h3{margin:0 0 6px;font:400 1.625rem "Instrument Serif",serif;color:var(--lamp)}
+  .info p{margin:0;color:#d7e2dc}
+  .info a{font-weight:700;color:var(--plate)}
+  footer{border-top:1px solid rgba(247,245,239,.15);padding:20px 0 32px;font-size:.875rem;color:#b8c9c1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Ağaçaltı<span>meyhanesi</span></h1>
+      <p>Kadıköy çarşısının arka sokağında, çınarın altında. Mezeler her sabah hazırlanır, balık o sabah tezgâhtan gelir. Cuma ve cumartesi akşamları fasıl var.</p>
+      <span class="tonight" id="tonight">Her akşam 17:00–01:00</span>
+    </div>
+    <figure><img src="img/salon.jpg" alt="Loş ışıklı meyhane salonunda akşam yemeği yiyen misafirler" width="1100" height="1650"></figure>
+  </section>
+</div>
+
+<section class="order" aria-labelledby="tepsi-h">
+  <div class="wrap">
+    <h2 id="tepsi-h">Meze tepsisi</h2>
+    <p class="lead">Garson tepsiyi masaya getirdiğinde nasıl seçiyorsanız öyle seçin: tabağa dokunun, adisyona eklensin. Masanızı ayırtırken ön siparişiniz de mutfağa iletilir.</p>
+    <div class="table">
+      <div>
+        <div class="tray"><div class="plates" id="plates"></div></div>
+        <div class="hot">
+          <h3>Kasım'ın balıkları ve ara sıcaklar</h3>
+          <ul id="hot"></ul>
+        </div>
+      </div>
+      <aside class="adisyon" aria-labelledby="ad-h">
+        <h3 id="ad-h">Adisyon</h3>
+        <p class="empty" id="empty">Henüz bir şey seçmediniz. Tepsiden bir meze seçerek başlayın.</p>
+        <ol id="list"></ol>
+        <div class="sum"><span>Toplam</span><span id="total">0 TL</span></div>
+        <form class="res" onsubmit="return false">
+          <div><label for="kisi">Kaç kişi</label><select id="kisi"></select></div>
+          <div><label for="gun">Gün</label><select id="gun"></select></div>
+          <div><label for="saat">Saat</label><select id="saat"></select></div>
+          <div><label for="yer">Masa</label><select id="yer"><option>İçeride</option><option>Ağacın altında</option><option>Fasıl tarafı</option></select></div>
+          <a class="send" id="send" href="#">Masayı WhatsApp'tan ayırt</a>
+          <p>Ön sipariş zorunlu değil. Ödeme masada yapılır.</p>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="photos">
+    <img src="img/sofra.jpg" alt="Kurulmuş sofrada et yemekleri, pide ve ince belli bardakta çay" width="1400" height="933" loading="lazy">
+    <img src="img/humus.jpg" alt="Tabakta humus, közlenmiş sebze ve yeşillik" width="700" height="467" loading="lazy">
+    <img src="img/balik.jpg" alt="Zeytinyağlı sosta pişmiş balık fileto" width="700" height="467" loading="lazy">
+  </div>
+
+  <section class="info" aria-label="Adres ve saatler">
+    <div><h3>Adres</h3><p>Örnek Sok. No: 21, Osmanağa Mah., Kadıköy / İstanbul<br><a href="https://maps.google.com/?q=Osmanağa+Kadıköy+İstanbul">Haritada aç</a></p></div>
+    <div><h3>Saatler</h3><p>Her akşam 17:00–01:00<br>Fasıl: cuma ve cumartesi 21:00'den sonra</p></div>
+    <div><h3>Telefon</h3><p><a href="tel:+900000000000">0 (216) 000 00 00</a><br>8 kişiden kalabalık gruplar için lütfen arayın.</p></div>
+  </section>
+
+  <footer>Bu sayfa bir örnek tasarımdır; işletme adı, adres ve telefon temsilidir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a>.<br>İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
+</div>
+
+<script>
+(function(){
+  var PHONE='900000000000';
+  // [ad, fiyat, tabaktaki rengi]
+  var mezes=[
+    ['Haydari',160,'radial-gradient(circle at 40% 40%,#f4f1e6 0 30%,#e9e6d6 60%,#c9d3a8)'],
+    ['Acılı ezme',150,'radial-gradient(circle at 45% 45%,#d4533a,#a8321f)'],
+    ['Fava',170,'radial-gradient(circle at 45% 40%,#f1dc8b,#d8bb5c)'],
+    ['Patlıcan',180,'radial-gradient(circle at 45% 45%,#a9866a,#6c4c38)'],
+    ['Lakerda',290,'radial-gradient(circle at 45% 45%,#e8a79a,#b9665c)'],
+    ['Deniz börülcesi',190,'radial-gradient(circle at 45% 45%,#6f8f3a,#3f5a1e)'],
+    ['Atom',160,'radial-gradient(circle at 45% 45%,#f6efe0 0 40%,#c0451f 70%)'],
+    ['Midye dolma',240,'radial-gradient(circle at 45% 45%,#3b3a3f,#1f1e22)'],
+    ['Humus',170,'radial-gradient(circle at 45% 45%,#e7cf9d,#c7a86a)']
+  ];
+  var hots=[
+    ['Hamsi tava','Kasım\'ın balığı, porsiyon',380],
+    ['Istavrit tava','Porsiyon',340],
+    ['Lüfer ızgara','Mevsimi, kişi başı',780],
+    ['Kalamar tava','Tarator ile',420],
+    ['Paçanga böreği','Pastırmalı',260]
+  ];
+  var cart={},order=[];
+  var plates=document.getElementById('plates'),hot=document.getElementById('hot'),list=document.getElementById('list'),
+      empty=document.getElementById('empty'),total=document.getElementById('total');
+  function tr(n){return n.toLocaleString('tr-TR')}
+  function add(name,price){if(!cart[name]){cart[name]={n:0,p:price};order.push(name)}cart[name].n++;render()}
+  mezes.forEach(function(m){
+    var b=document.createElement('button');b.type='button';b.className='plate';b.style.setProperty('--f',m[2]);
+    b.setAttribute('aria-label',m[0]+', '+m[1]+' TL, adisyona ekle');
+    b.innerHTML='<span>'+m[0]+'</span><span class="q" aria-hidden="true"></span>';
+    b.onclick=function(){add(m[0],m[1])};b.dataset.name=m[0];plates.appendChild(b);
+  });
+  hots.forEach(function(h){
+    var li=document.createElement('li');
+    li.innerHTML='<div><b>'+h[0]+'</b><small>'+h[1]+'</small></div><span>'+tr(h[2])+' TL</span><button type="button" class="add" aria-label="'+h[0]+' ekle">+</button>';
+    li.querySelector('button').onclick=function(){add(h[0],h[2])};hot.appendChild(li);
+  });
+  function render(){
+    list.innerHTML='';var sum=0;
+    order=order.filter(function(k){return cart[k]&&cart[k].n>0});
+    order.forEach(function(k){
+      var it=cart[k];sum+=it.n*it.p;
+      var li=document.createElement('li');
+      li.innerHTML='<span>'+it.n+' ×</span><span>'+k+'</span><span>'+tr(it.n*it.p)+'</span><button type="button" aria-label="'+k+' bir azalt">−</button>';
+      li.querySelector('button').onclick=function(){it.n--;if(!it.n)delete cart[k];render()};
+      list.appendChild(li);
+    });
+    empty.style.display=order.length?'none':'block';
+    total.textContent=tr(sum)+' TL';
+    [].forEach.call(plates.children,function(p){var c=cart[p.dataset.name];p.classList.toggle('has',!!c);p.querySelector('.q').textContent=c?c.n:''});
+    link();
+  }
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));
+  var kisi=document.getElementById('kisi'),gun=document.getElementById('gun'),saat=document.getElementById('saat'),yer=document.getElementById('yer'),send=document.getElementById('send');
+  for(var i=1;i<=8;i++) kisi.add(new Option(i+' kişi',i,i===2,i===2));
+  var gunler=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  for(var d=0;d<7;d++){var x=new Date(now);x.setDate(now.getDate()+d);
+    var label=(d===0?'Bu akşam':d===1?'Yarın':gunler[x.getDay()])+', '+x.getDate()+' '+['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'][x.getMonth()];
+    gun.add(new Option(label,d));}
+  function hours(){
+    saat.innerHTML='';
+    ['18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00','22:30'].forEach(function(t){
+      var h=+t.slice(0,2),m=+t.slice(3);
+      if(gun.value==='0'&&(h<now.getHours()||(h===now.getHours()&&m<=now.getMinutes())))return;
+      saat.add(new Option(t,t));
+    });
+    if(!saat.options.length) saat.add(new Option('Bu akşam dolu','',true,true));
+    link();
+  }
+  function link(){
+    var ok=!!saat.value;
+    var gl=gun.options[gun.selectedIndex].text;if(gun.value<2)gl=gl.charAt(0).toLocaleLowerCase('tr-TR')+gl.slice(1);
+    var msg='Merhaba, '+gl+' saat '+saat.value+' için '+kisi.value+' kişilik masa ayırtmak istiyorum ('+yer.value.toLocaleLowerCase('tr-TR')+').';
+    if(order.length) msg+=' Ön sipariş: '+order.map(function(k){return cart[k].n+' '+k.toLocaleLowerCase('tr-TR')}).join(', ')+'.';
+    send.href=ok?'https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg):'#';
+    send.style.opacity=ok?1:.5;
+  }
+  gun.addEventListener('change',hours);[kisi,saat,yer].forEach(function(el){el.addEventListener('change',link)});
+  var h=now.getHours(),open=h>=17||h<1;
+  document.getElementById('tonight').textContent=open?'Şu an açık, 01:00\'e kadar':'Bu akşam 17:00\'de açılıyor';
+  hours();render();
+})();
+</script>
+</body>
+</html>

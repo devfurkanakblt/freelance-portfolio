@@ -87,7 +87,7 @@
   .screen iframe{border:0;width:375px;height:780px;transform:scale(.6187);transform-origin:0 0;display:block}
   .phone figcaption{margin-top:14px;color:var(--slate);font-size:.9375rem}
   .phone figcaption b{display:block;color:var(--ink);font:600 1.1875rem/1.3 "Bricolage Grotesque",sans-serif}
-  @media(min-width:900px){.phones{overflow:visible;justify-content:space-between}.phone{flex:0 1 252px}}
+  @media(min-width:900px){.phones{display:grid;grid-template-columns:repeat(auto-fill,252px);justify-content:space-between;row-gap:40px;overflow:visible}}
   .term{display:grid;gap:16px;margin-top:28px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:18px}
   @media(min-width:720px){.term{grid-template-columns:auto 1fr;align-items:center}}
   .term pre{margin:0;background:#14161A;color:#9FE6A0;font:500 .8125rem/1.7 ui-monospace,Consolas,monospace;padding:14px 18px;border-radius:6px;white-space:pre-wrap}
@@ -123,6 +123,14 @@
       <figure class="phone">
         <div class="screen"><iframe src="samples/kafe-demo/" title="Kafe ve pastane sitesi örneği" loading="lazy"></iframe></div>
         <figcaption><b>Kafe ve pastane</b>Vitrin fiyat kartları, canlı açık/kapalı bilgisi, pasta sipariş kutusu. <a href="samples/kafe-demo/">Tam ekran aç</a></figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="screen"><iframe src="samples/kuafor-demo/" title="Kadın kuaförü sitesi örneği" loading="lazy"></iframe></div>
+        <figcaption><b>Kadın kuaförü</b>Dokunulan renk kartelası, süresi çizgiyle gösterilen hizmet listesi. <a href="samples/kuafor-demo/">Tam ekran aç</a></figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="screen"><iframe src="samples/restoran-demo/" title="Meyhane sitesi örneği" loading="lazy"></iframe></div>
+        <figcaption><b>Meyhane</b>Meze tepsisinden seçim, el yazısı adisyon, ön siparişli masa rezervasyonu. <a href="samples/restoran-demo/">Tam ekran aç</a></figcaption>
       </figure>
       <figure class="phone">
         <div class="screen"><iframe src="samples/landing-roastery/" title="Kahve kavurma evi sitesi örneği" loading="lazy"></iframe></div>
