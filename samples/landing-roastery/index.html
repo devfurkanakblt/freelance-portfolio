@@ -60,9 +60,7 @@
   .meter{display:grid;gap:24px}
   @media(min-width:860px){.meter{grid-template-columns:1.1fr .9fr;align-items:center}}
   .cups{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px;min-height:52px}
-  .cup{width:40px;height:44px;position:relative}
-  .cup::before{content:"";position:absolute;left:0;top:6px;width:32px;height:34px;background:var(--ink);border-radius:2px 2px 12px 12px}
-  .cup::after{content:"";position:absolute;right:0;top:12px;width:12px;height:16px;border:4px solid var(--ink);border-left:0;border-radius:0 10px 10px 0}
+  .cup{width:52px;height:52px;border-radius:50%;background:url(img/fincan.jpg) center/cover;box-shadow:0 3px 8px rgba(46,29,20,.25)}
   input[type=range]{width:100%;accent-color:var(--heat);height:28px}
   .scale{display:flex;justify-content:space-between;font-size:.875rem;color:#5a4a3f}
   .ticket{background:#fff;border:2px solid var(--ink);padding:22px 22px 24px;position:relative}
@@ -184,7 +182,7 @@
     <p class="note">Kart bilgisi istemiyoruz. İstediğiniz zaman durdurabilir veya iptal edebilirsiniz.</p>
   </section>
 
-  <footer>Moda Roasters, portfolyo için hazırlanmış örnek bir projedir. Fotoğraf: <a href="https://unsplash.com">Unsplash</a>. İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
+  <footer>Moda Roasters, portfolyo için hazırlanmış örnek bir projedir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a>. İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
 </div>
 
 <script>

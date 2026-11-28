@@ -68,10 +68,12 @@
 
   /* Pasta kutusu siparişi */
   .order{padding-top:56px;padding-bottom:56px}
-  .box{margin-top:20px;border:3px solid var(--navy);border-radius:4px;position:relative;
-    background:repeating-linear-gradient(90deg,transparent 0 calc(50% - 6px),var(--cherry) calc(50% - 6px) calc(50% + 6px),transparent calc(50% + 6px)) top/100% 100% no-repeat,var(--butter)}
-  .box-inner{background:var(--white);margin:28px 16px;padding:22px 18px;border-radius:4px;display:grid;gap:18px}
-  @media(min-width:760px){.box-inner{margin:36px 15%;grid-template-columns:1fr 1fr}}
+  .box{margin-top:20px;border:3px solid var(--navy);border-radius:4px;overflow:hidden;display:grid;background:var(--white)}
+  @media(min-width:860px){.box{grid-template-columns:.8fr 1.2fr}}
+  .box > img{width:100%;height:100%;max-height:520px;object-fit:cover;display:block}
+  @media(max-width:859px){.box > img{height:260px}}
+  .box-inner{padding:22px 18px;display:grid;gap:18px;align-content:start}
+  @media(min-width:760px){.box-inner{padding:28px;grid-template-columns:1fr 1fr}}
   .field label,.field legend{display:block;font-weight:800;margin-bottom:6px;padding:0}
   fieldset{border:0;margin:0;padding:0}
   .step{display:flex;align-items:center;gap:0;border:2px solid var(--navy);border-radius:999px;width:max-content}
@@ -133,6 +135,7 @@
     <h2 id="siparis">Özel gün pastası</h2>
     <p>Doğum günü, nişan ya da kutlama için en az 2 gün önceden sipariş verin.</p>
     <form class="box" id="cake" onsubmit="return false">
+      <img src="img/pasta.jpg" alt="Çikolata akıtmalı, beze süslemeli bütün kutlama pastası" width="900" height="1350" loading="lazy">
       <div class="box-inner">
         <div class="field">
           <span id="kisi-l" style="font-weight:800;display:block;margin-bottom:6px">Kaç kişilik</span>

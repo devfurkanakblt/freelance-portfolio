@@ -48,17 +48,13 @@
   .strand{appearance:none;border:0;padding:0;background:none;cursor:pointer;width:40px;display:flex;flex-direction:column;align-items:center;color:var(--ink);
     transition:transform .25s cubic-bezier(.3,.7,.4,1)}
   .strand .tag{display:block;width:40px;background:#f7f5f8;border:1px solid var(--line);border-radius:4px 4px 2px 2px;font:700 .75rem/1 "Albert Sans",sans-serif;padding:6px 0;text-align:center}
-  .strand .hair{display:block;width:30px;height:190px;margin-top:-1px;
-    background:
-      repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 3px,rgba(0,0,0,.10) 3px 4px),
-      linear-gradient(180deg,var(--d) 0%,var(--c) 40%,var(--l) 100%);
-    clip-path:polygon(8% 0,92% 0,100% 78%,62% 100%,50% 92%,38% 100%,0 78%)}
+  .strand img{display:block;width:34px;height:208px;margin-top:-3px;filter:drop-shadow(0 3px 3px rgba(31,22,32,.18))}
   .strand[aria-pressed="true"]{transform:translateY(14px)}
   .strand[aria-pressed="true"] .tag{background:var(--plum);color:var(--white);border-color:var(--plum)}
   @media (prefers-reduced-motion:reduce){.strand{transition:none}}
   .pick{margin:8px 20px 0;display:grid;gap:18px;border-top:1px solid var(--line);padding-top:22px}
   @media(min-width:760px){.pick{grid-template-columns:auto 1fr auto;align-items:center}}
-  .chip{width:72px;height:72px;border-radius:50%;background:var(--c,#6b4a3a);box-shadow:inset 0 -10px 18px rgba(0,0,0,.25),inset 0 8px 14px rgba(255,255,255,.18)}
+  .chip{width:72px;height:72px;border-radius:50%;background:#ddd center 30%/180% auto no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
   .pick h3{margin:0;font:400 1.75rem/1.1 "Bodoni Moda",serif}
   .pick h3 span{font:500 1rem "Albert Sans",sans-serif;color:#6a5a6c;margin-left:8px}
   .pick select{font:inherit;padding:10px 12px;border:1px solid var(--plum);border-radius:4px;background:var(--white);color:var(--ink);margin-top:8px;max-width:100%}
@@ -153,33 +149,23 @@
 <script>
 (function(){
   var PHONE='900000000000';
-  // [numara, ad, koyu, orta, açık]
-  var shades=[
-    ['1.0','Siyah','#0b0a0a','#1c1918','#2e2926'],
-    ['4.0','Kahve','#1f140f','#3b2619','#5a3d2a'],
-    ['5.3','Altın kahve','#2c1a0e','#5a3a1c','#8a6233'],
-    ['6.7','Çikolata kahve','#2a170f','#5b3322','#80503a'],
-    ['5.62','Vişne','#2a0a10','#5e1626','#8c2c3d'],
-    ['6.46','Bakır kızıl','#4a1a0a','#93401c','#c4692f'],
-    ['7.1','Küllü kumral','#3d3328','#76695a','#a1937f'],
-    ['8.3','Bal sarısı','#6b4a22','#b48a4c','#dbb878'],
-    ['9.1','Küllü sarı','#8a7c64','#c9bd9f','#e8dfc8'],
-    ['10.0','Platin','#b7ad98','#e5dfcf','#f8f5ec']
-  ];
+  // [numara, ad] — tutam görselleri gerçek saç fotoğrafından üretildi: img/kartela/tutam-<numara>.png
+  var shades=[['1.0','Siyah'],['4.0','Kahve'],['5.3','Altın kahve'],['6.7','Çikolata kahve'],['5.62','Vişne'],
+    ['6.46','Bakır kızıl'],['7.1','Küllü kumral'],['8.3','Bal sarısı'],['9.1','Küllü sarı'],['10.0','Platin']];
+  function img(s){return 'img/kartela/tutam-'+s[0].replace('.','-')+'.png'}
   var rail=document.getElementById('rail'),chip=document.getElementById('chip'),cname=document.getElementById('cname'),
       islem=document.getElementById('islem'),go=document.getElementById('go'),cur=3;
   shades.forEach(function(s,i){
     var b=document.createElement('button');b.type='button';b.className='strand';
-    b.style.setProperty('--d',s[2]);b.style.setProperty('--c',s[3]);b.style.setProperty('--l',s[4]);
     b.setAttribute('aria-label',s[1]+', '+s[0]);b.setAttribute('aria-pressed',i===cur?'true':'false');
-    b.innerHTML='<span class="tag">'+s[0]+'</span><span class="hair"></span>';
+    b.innerHTML='<span class="tag">'+s[0]+'</span><img src="'+img(s)+'" alt="" width="72" height="440">';
     b.onclick=function(){cur=i;update()};
     rail.appendChild(b);
   });
   function update(){
     var s=shades[cur];
     [].forEach.call(rail.children,function(b,i){b.setAttribute('aria-pressed',i===cur?'true':'false')});
-    chip.style.setProperty('--c',s[3]);
+    chip.style.backgroundImage='url('+img(s)+')';
     cname.innerHTML=s[1]+' <span>'+s[0]+'</span>';
     var is=islem.value.split('|')[0];
     go.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Merhaba, '+s[0]+' '+s[1].toLocaleLowerCase('tr-TR')+' renginde '+is.toLocaleLowerCase('tr-TR')+' için randevu almak istiyorum. Uygun gün ve saatleri yazar mısınız?');

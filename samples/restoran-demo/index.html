@@ -43,21 +43,17 @@
   .lead{margin:0 0 28px;max-width:36rem;color:#d7e2dc}
   .table{display:grid;gap:32px;align-items:start}
   @media(min-width:960px){.table{grid-template-columns:1.25fr .75fr}}
-  .tray{border-radius:50%;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto;position:relative;
-    background:radial-gradient(circle at 50% 50%,#d8d6ce 0 60%,#a9a79e 61%,#cfcdc4 64%,#8f8d85 100%);
-    box-shadow:0 18px 40px rgba(0,0,0,.35);display:grid;place-items:center}
-  .plates{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;width:78%}
-  .plate{appearance:none;border:0;cursor:pointer;aspect-ratio:1;border-radius:50%;padding:0;position:relative;
-    background:radial-gradient(circle,var(--plate) 0 64%,#e5e2d8 65% 70%,var(--plate) 71%);
-    box-shadow:0 3px 6px rgba(0,0,0,.25);color:#1d1d1b;font:700 clamp(.6875rem,1.8vw,.875rem)/1.1 "Inter Tight",sans-serif;
-    transition:transform .15s}
-  .plate::before{content:"";position:absolute;inset:19%;border-radius:50%;background:var(--f);box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
-  .plate span{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--plate);padding:3px 7px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-  .plate .q{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;border-radius:12px;background:var(--pepper);color:#fff;display:none;place-items:center;font-size:.8125rem;bottom:auto;left:auto;transform:none;padding:0 6px}
+  .plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));gap:14px}
+  .plate{appearance:none;border:0;cursor:pointer;padding:0;text-align:left;background:none;color:var(--plate);font:inherit;position:relative}
+  .plate img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+  .plate b{display:block;margin-top:8px;font-weight:700}
+  .plate small{color:#b8c9c1}
+  .plate .q{position:absolute;top:8px;right:8px;min-width:30px;height:30px;border-radius:15px;background:var(--lamp);color:#12332B;display:none;place-items:center;font-weight:700;padding:0 8px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
   .plate.has .q{display:grid}
-  .plate:active{transform:scale(.96)}
-  @media (prefers-reduced-motion:reduce){.plate{transition:none}}
-
+  .plate.has img{outline:3px solid var(--lamp);outline-offset:2px}
+  .plate:active img{transform:scale(.97)}
+  .credits{font-size:.75rem;color:#8fa79c;margin-top:10px}
+  .credits a{color:#b8c9c1}
   .hot{margin-top:40px}
   .hot h3{margin:0 0 10px;font:400 1.75rem "Instrument Serif",serif;color:var(--plate)}
   .hot ul{list-style:none;margin:0;padding:0}
@@ -109,19 +105,31 @@
 
 <section class="order" aria-labelledby="tepsi-h">
   <div class="wrap">
-    <h2 id="tepsi-h">Meze tepsisi</h2>
-    <p class="lead">Garson tepsiyi masaya getirdiğinde nasıl seçiyorsanız öyle seçin: tabağa dokunun, adisyona eklensin. Masanızı ayırtırken ön siparişiniz de mutfağa iletilir.</p>
+    <h2 id="tepsi-h">Bugünün mezeleri</h2>
+    <p class="lead">Garson tepsiyi getirdiğinde nasıl seçiyorsanız öyle seçin: mezeye dokunun, adisyona eklensin. Masanızı ayırtırken ön siparişiniz de mutfağa iletilir.</p>
     <div class="table">
       <div>
-        <div class="tray"><div class="plates" id="plates"></div></div>
+        <div class="plates" id="plates"></div>
         <div class="hot">
           <h3>Kasım'ın balıkları ve ara sıcaklar</h3>
           <ul id="hot"></ul>
         </div>
+        <p class="credits">Meze fotoğrafları Wikimedia Commons'tan, kare olarak kırpıldı:
+          haydari, fava, patlıcan salatası, deniz börülcesi ve midye dolma: E4024 (patlıcan: Off-shell düzenlemesi), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr">CC BY-SA 4.0</a>;
+          acılı ezme: Garrett Ziegler, CC BY-SA 4.0; humus: Orenrosenfeld, CC BY-SA 4.0;
+          lakerda: Maor X, <a href="https://creativecommons.org/licenses/by/4.0/deed.tr">CC BY 4.0</a>.
+          Kaynaklar: <a href="https://commons.wikimedia.org/wiki/File:Haydari_(Turkish_meze).jpg">1</a>
+          <a href="https://commons.wikimedia.org/wiki/File:Ac%C4%B1l%C4%B1_Ezme.jpg">2</a>
+          <a href="https://commons.wikimedia.org/wiki/File:Piece_of_fava.jpg">3</a>
+          <a href="https://commons.wikimedia.org/wiki/File:Patl%C4%B1can_salata_(Eggplant_salad)_cropped.jpg">4</a>
+          <a href="https://commons.wikimedia.org/wiki/File:Lakerda_steaks_in_oil.jpg">5</a>
+          <a href="https://commons.wikimedia.org/wiki/File:Deniz_b%C3%B6r%C3%BClcesi_salatas%C4%B1_(glasswort_salad).jpg">6</a>
+          <a href="https://commons.wikimedia.org/wiki/File:A_plate_of_%22midye_dolma%22.jpg">7</a>
+          <a href="https://commons.wikimedia.org/wiki/File:Hummus_plate.jpg">8</a></p>
       </div>
       <aside class="adisyon" aria-labelledby="ad-h">
         <h3 id="ad-h">Adisyon</h3>
-        <p class="empty" id="empty">Henüz bir şey seçmediniz. Tepsiden bir meze seçerek başlayın.</p>
+        <p class="empty" id="empty">Henüz bir şey seçmediniz. Bir mezeye dokunarak başlayın.</p>
         <ol id="list"></ol>
         <div class="sum"><span>Toplam</span><span id="total">0 TL</span></div>
         <form class="res" onsubmit="return false">
@@ -150,23 +158,22 @@
     <div><h3>Telefon</h3><p><a href="tel:+900000000000">0 (216) 000 00 00</a><br>8 kişiden kalabalık gruplar için lütfen arayın.</p></div>
   </section>
 
-  <footer>Bu sayfa bir örnek tasarımdır; işletme adı, adres ve telefon temsilidir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a>.<br>İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
+  <footer>Bu sayfa bir örnek tasarımdır; işletme adı, adres ve telefon temsilidir. Fotoğraflar: <a href="https://unsplash.com">Unsplash</a> ve Wikimedia Commons (meze tabakları, lisanslar yukarıda).<br>İşletmenize özel bir site için: Furkan Akbulut, <a href="https://devfurkanakblt.github.io/freelance-portfolio/">portfolyo</a>.</footer>
 </div>
 
 <script>
 (function(){
   var PHONE='900000000000';
-  // [ad, fiyat, tabaktaki rengi]
+  // [ad, fiyat, fotoğraf, açıklama]
   var mezes=[
-    ['Haydari',160,'radial-gradient(circle at 40% 40%,#f4f1e6 0 30%,#e9e6d6 60%,#c9d3a8)'],
-    ['Acılı ezme',150,'radial-gradient(circle at 45% 45%,#d4533a,#a8321f)'],
-    ['Fava',170,'radial-gradient(circle at 45% 40%,#f1dc8b,#d8bb5c)'],
-    ['Patlıcan',180,'radial-gradient(circle at 45% 45%,#a9866a,#6c4c38)'],
-    ['Lakerda',290,'radial-gradient(circle at 45% 45%,#e8a79a,#b9665c)'],
-    ['Deniz börülcesi',190,'radial-gradient(circle at 45% 45%,#6f8f3a,#3f5a1e)'],
-    ['Atom',160,'radial-gradient(circle at 45% 45%,#f6efe0 0 40%,#c0451f 70%)'],
-    ['Midye dolma',240,'radial-gradient(circle at 45% 45%,#3b3a3f,#1f1e22)'],
-    ['Humus',170,'radial-gradient(circle at 45% 45%,#e7cf9d,#c7a86a)']
+    ['Haydari',160,'haydari','Süzme yoğurt, dereotu'],
+    ['Acılı ezme',150,'ezme','Domates, biber, nar ekşisi'],
+    ['Fava',170,'fava','Bakla, dereotu, zeytinyağı'],
+    ['Patlıcan salatası',180,'patlican','Közlenmiş patlıcan, kırmızı biber'],
+    ['Lakerda',290,'lakerda','Ev yapımı, kırmızı soğanla'],
+    ['Deniz börülcesi',190,'borulce','Sarımsaklı, limonlu'],
+    ['Midye dolma',240,'midye','6 adet'],
+    ['Humus',170,'humus','Tahinli, sıcak nohutlu']
   ];
   var hots=[
     ['Hamsi tava','Kasım\'ın balığı, porsiyon',380],
@@ -181,9 +188,9 @@
   function tr(n){return n.toLocaleString('tr-TR')}
   function add(name,price){if(!cart[name]){cart[name]={n:0,p:price};order.push(name)}cart[name].n++;render()}
   mezes.forEach(function(m){
-    var b=document.createElement('button');b.type='button';b.className='plate';b.style.setProperty('--f',m[2]);
+    var b=document.createElement('button');b.type='button';b.className='plate';
     b.setAttribute('aria-label',m[0]+', '+m[1]+' TL, adisyona ekle');
-    b.innerHTML='<span>'+m[0]+'</span><span class="q" aria-hidden="true"></span>';
+    b.innerHTML='<img src="img/meze-'+m[2]+'.jpg" alt="" width="480" height="480" loading="lazy"><span class="q" aria-hidden="true"></span><b>'+m[0]+'</b><small>'+m[3]+' · '+m[1]+' TL</small>';
     b.onclick=function(){add(m[0],m[1])};b.dataset.name=m[0];plates.appendChild(b);
   });
   hots.forEach(function(h){
