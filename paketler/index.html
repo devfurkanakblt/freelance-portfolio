@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paketler ve fiyatlar</title>
+<meta name="description" content="İşletmeler için web sitesi ve Reels video paketleri: fiyatlar, teslim süreleri ve ödeme.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F5F8; --ink:#14161A; --cobalt:#2340E6; --slate:#5B6270;
+    --signal:#FFD23F; --line:#D5DAE2; --surface:#FFFFFF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#15171C; --ink:#EEF1F6; --cobalt:#7D90FF; --slate:#A3AAB8;
+      --signal:#FFD23F; --line:#2C313B; --surface:#1C1F26;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#15171C; --ink:#EEF1F6; --cobalt:#7D90FF; --slate:#A3AAB8;
+    --signal:#FFD23F; --line:#2C313B; --surface:#1C1F26;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--paper);color:var(--ink);font:400 17px/1.55 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;letter-spacing:-.02em}
+  a{color:var(--cobalt)}
+  header{padding:56px 0 28px}
+  .back{font-size:14px;color:var(--slate);text-decoration:none}
+  .back:hover{color:var(--ink)}
+  h1{font-size:clamp(40px,7vw,76px);font-weight:800;margin:18px 0 18px;line-height:1.1}
+  h1 mark{background:linear-gradient(transparent 62%,var(--signal) 62%);color:inherit;padding:0 .05em}
+  .lede{font-size:19px;color:var(--slate);max-width:56ch}
+  .promise{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px;font-weight:500}
+  .promise span::before{content:"✓ ";color:var(--cobalt);font-weight:600}
+
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0 18px;align-items:stretch}
+  .plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 24px 24px;display:flex;flex-direction:column}
+  .plan.best{border:2px solid var(--cobalt);position:relative}
+  .tag{position:absolute;top:-13px;left:22px;background:var(--cobalt);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+  :root[data-theme="dark"] .tag{color:#0d1020}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag{color:#0d1020}}
+  .plan h2{font-size:26px;font-weight:700}
+  .for{color:var(--slate);font-size:15px;margin:4px 0 18px;min-height:2.9em}
+  .price{font-family:"Bricolage Grotesque",sans-serif;font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .price small{font-size:16px;font-weight:600;color:var(--slate);letter-spacing:0}
+  .was{font-size:14px;color:var(--slate);margin-top:6px;min-height:1.4em}
+  .was s{opacity:.8}
+  .plan ul{list-style:none;padding:0;margin:20px 0 22px;display:grid;gap:9px;font-size:15.5px}
+  .plan li{padding-left:24px;position:relative}
+  .plan li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--signal);outline:1px solid #0000001a}
+  .time{margin-top:auto;font-size:14px;color:var(--slate);border-top:1px dashed var(--line);padding-top:14px}
+  .time b{color:var(--ink)}
+
+  .extra{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+  .extra h3{font-size:20px;font-weight:700}
+  .extra p{color:var(--slate);font-size:15px;max-width:60ch}
+  .extra .p{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;font-weight:800;white-space:nowrap}
+  .extra .p small{display:block;font:500 13px "IBM Plex Sans",sans-serif;color:var(--cobalt)}
+
+  section{padding:56px 0 0}
+  section>h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:22px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0;counter-reset:s;border-top:2px solid var(--ink)}
+  .steps li{list-style:none;padding:18px 18px 0 0;counter-increment:s}
+  .steps li::before{content:counter(s,decimal-leading-zero);display:block;font:800 15px "Bricolage Grotesque",sans-serif;color:var(--cobalt);margin-bottom:8px}
+  .steps b{display:block;font-size:17px;margin-bottom:4px}
+  .steps span{color:var(--slate);font-size:15px}
+
+  .ex{display:flex;flex-wrap:wrap;gap:10px}
+  .ex a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);border-radius:99px;background:var(--surface);text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+  .ex a:hover{border-color:var(--cobalt);color:var(--cobalt)}
+
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font:400 24px/1 "Bricolage Grotesque",sans-serif;color:var(--slate);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--slate);margin-top:10px;max-width:70ch}
+
+  footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--slate);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  :focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+
+  @media (max-width:880px){
+    .plans{grid-template-columns:1fr}
+    .for{min-height:0}
+    .plan.best{order:-1}
+    .steps{grid-template-columns:1fr 1fr;row-gap:8px}
+  }
+  @media (max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../">← Örnek işler</a>
+    <h1>Net fiyat, <mark>sürpriz yok.</mark></h1>
+    <p class="lede">Kadıköy ve Beşiktaş'taki berber, kuaför, kafe ve pastaneler için web sitesi ve Reels videosu. Önce siz görürsünüz, beğenirseniz ödersiniz.</p>
+    <div class="promise"><span>Beğenmezseniz ücret yok</span><span>%50 başta, %50 teslimde</span><span>Barındırma ücretsiz</span></div>
+  </header>
+
+  <div class="plans">
+    <article class="plan">
+      <h2>Web sitesi</h2>
+      <p class="for">Google'da arayan müşteri sizi bulsun, tek tıkla arasın.</p>
+      <div class="price">3.500 <small>TL</small></div>
+      <div class="was">tek seferlik</div>
+      <ul>
+        <li>Telefona uygun tek sayfa site</li>
+        <li>Fiyat listesi veya menü</li>
+        <li>WhatsApp randevu / sipariş butonu</li>
+        <li>Harita, yol tarifi, açık-kapalı saati</li>
+        <li>Google'da çıkması için temel ayarlar</li>
+      </ul>
+      <p class="time">Önizleme: <b>3 gün</b> · 1 tur değişiklik dahil</p>
+    </article>
+
+    <article class="plan best">
+      <span class="tag">En çok önerilen</span>
+      <h2>Site + Reels</h2>
+      <p class="for">Site kurulur, ilk ay Instagram'a 4 video da hazırlanır.</p>
+      <div class="price">5.000 <small>TL</small></div>
+      <div class="was"><s>5.500 TL</s> · 500 TL indirim</div>
+      <ul>
+        <li>Web sitesi paketindeki her şey</li>
+        <li>4 adet Reels / TikTok videosu</li>
+        <li>Google İşletme Profili düzenlemesi</li>
+        <li>Instagram biyografi linki ve öne çıkanlar</li>
+      </ul>
+      <p class="time">Site <b>3 gün</b>, videolar <b>ay içinde</b></p>
+    </article>
+
+    <article class="plan">
+      <h2>Aylık Reels</h2>
+      <p class="for">Siz telefonla çekin, ben paylaşmaya hazır hale getireyim.</p>
+      <div class="price">2.000 <small>TL / ay</small></div>
+      <div class="was">4 video · tanesi 500 TL</div>
+      <ul>
+        <li>15–30 saniyelik 4 dikey video</li>
+        <li>Müziğe göre kesim, telifsiz müzik</li>
+        <li>Türkçe yazılar ve kapak görseli</li>
+        <li>Ne çekeceğiniz için kısa liste</li>
+      </ul>
+      <p class="time">Her video <b>1–2 gün</b> · istediğiniz ay bırakırsınız</p>
+    </article>
+  </div>
+
+  <div class="extra">
+    <div>
+      <h3>Sadece Google İşletme Profili</h3>
+      <p>Fotoğraflar, çalışma saatleri, hizmet listesi ve açıklama düzenlenir. Haritada sizi arayan müşteri doğru bilgiyi görür.</p>
+    </div>
+    <div class="p">750 TL<small>site alana ücretsiz</small></div>
+  </div>
+
+  <section>
+    <h2>Nasıl ilerliyoruz?</h2>
+    <ol class="steps">
+      <li><b>Bilgileri gönderin</b><span>5–10 fotoğraf, fiyatlar, saatler. WhatsApp'tan atmanız yeterli.</span></li>
+      <li><b>Önizlemeyi görün</b><span>3 gün içinde size özel link gelir. Ödeme yok.</span></li>
+      <li><b>Değişiklikleri söyleyin</b><span>Beğenmediğiniz yeri düzeltirim. Beğenmezseniz iş biter, borç yok.</span></li>
+      <li><b>Yayına alalım</b><span>%50 ile başlar, teslimde kalanı ödersiniz.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Örnekler</h2>
+    <div class="ex">
+      <a href="../samples/berber-demo/">Berber sitesi →</a>
+      <a href="../samples/kuafor-demo/">Kuaför sitesi →</a>
+      <a href="../samples/kafe-demo/">Kafe / pastane sitesi →</a>
+      <a href="../samples/restoran-demo/">Restoran sitesi →</a>
+      <a href="../#videos">Reels örnekleri →</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sık sorulanlar</h2>
+    <details><summary>Alan adı (isletmeniz.com) dahil mi?</summary><p>Alan adı sizin adınıza alınır, yıllık ücreti birkaç yüz TL'dir ve size aittir. Kurulumunu ücretsiz yaparım. İsterseniz alan adı olmadan da yayına alabiliriz.</p></details>
+    <details><summary>Barındırma için her ay ödeme var mı?</summary><p>Hayır. Site ücretsiz barındırılır, aylık bir ücret yoktur.</p></details>
+    <details><summary>Fiyat değişince siteyi kim güncelliyor?</summary><p>Fiyat ve saat gibi küçük değişiklikleri ilk 1 ay ücretsiz yaparım. Sonrasında WhatsApp'tan yazmanız yeterli; küçük güncellemeler için ayrıca konuşuruz.</p></details>
+    <details><summary>Instagram'ımız var, site neden gerekli?</summary><p>Instagram devam etsin. Site, Google'da arayan ve Instagram kullanmayan müşteriler için: fiyat, konum ve randevu tek tıkta. Linki Instagram biyografinize de koyarsınız.</p></details>
+    <details><summary>Videoları kim çekiyor?</summary><p>Siz telefonla çekersiniz; ne çekeceğinizi gösteren kısa bir liste gönderiyorum. Kurgu, müzik ve yazılar benden.</p></details>
+    <details><summary>Ödemeyi nasıl yapıyoruz?</summary><p>Havale / EFT. Önizlemeyi beğendikten sonra %50, teslimde kalan %50.</p></details>
+  </section>
+
+  <footer>
+    <span>Listede olmayan bir şey mi lazım? Yazın, fiyatını söyleyeyim.</span>
+    <a href="../">Örnek işlere dön</a>
+  </footer>
+</div>
+</body>
+</html>
