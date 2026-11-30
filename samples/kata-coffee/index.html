@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kata coffee · Kadıköy</title>
+<meta name="description" content="Postane Sokağı'nda sakin bir kahve molası. Kahve, çay ve küçük kutlamalar. Her gün 10:00'dan itibaren.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Kata Coffee","telephone":"+905064797610",
+"address":{"@type":"PostalAddress","streetAddress":"Eğitim Mah., Postane Sk. No:18B","addressLocality":"Kadıköy","addressRegion":"İstanbul","postalCode":"34722","addressCountry":"TR"},
+"geo":{"@type":"GeoCoordinates","latitude":40.9890226,"longitude":29.0493628},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"10:00","closes":"24:00"}],
+"sameAs":["https://www.instagram.com/katacoffeetr/"]}
+</script>
+<style>
+  :root{
+    --paper:#f1eee6; --card:#faf8f3; --ink:#1c1d1a; --mute:#66685f; --line:#d9d5c8;
+    --green:#3f6a4b; --green2:#dfe9dc; --sun:#f0c86a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#141613; --card:#1b1e1a; --ink:#eeebe2; --mute:#a3a69a; --line:#30342d;
+      --green:#8cc49b; --green2:#22301f; --sun:#f0c86a;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#141613; --card:#1b1e1a; --ink:#eeebe2; --mute:#a3a69a; --line:#30342d;
+    --green:#8cc49b; --green2:#22301f; --sun:#f0c86a;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--paper);color:var(--ink);font:400 17px/1.6 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:600}
+  :focus-visible{outline:2px solid var(--green);outline-offset:3px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;font:600 16px Outfit,sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+  .btn.line{background:transparent;color:var(--ink)}
+  .btn.green{background:var(--green);border-color:var(--green);color:#fff}
+  :root[data-theme="dark"] .btn.green{color:#0e150f}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.green{color:#0e150f}}
+
+  .top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .mark{font-family:Gloock,serif;font-size:30px;text-decoration:none;letter-spacing:-.02em}
+  .mark span{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-left:3px}
+  .top a.btn{padding:9px 16px;font-size:15px}
+
+  /* hero: big wordmark over a round table */
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:20px 0 60px}
+  .hero h1{font-size:clamp(64px,12vw,168px);line-height:.86;letter-spacing:-.04em}
+  .hero h1 i{font-style:normal;color:var(--green)}
+  .hero p{font-size:20px;color:var(--mute);max-width:30ch;margin:22px 0 26px}
+  .hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .disc{position:relative;aspect-ratio:1}
+  .disc img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 30px 60px -30px #0006}
+  .stamp{position:absolute;right:-2%;top:0;width:120px;height:120px;border-radius:50%;background:var(--sun);color:#2b2410;display:grid;place-items:center;text-align:center;font:600 13px/1.25 Outfit,sans-serif;transform:rotate(-10deg)}
+  .stamp b{display:block;font:400 30px/1 Gloock,serif}
+
+  /* today band */
+  .today{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
+  .today .st{font-weight:600;display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .today .st i{width:10px;height:10px;border-radius:50%;background:#9a9a9a}
+  .today.open .st i{background:#3f9b5a;box-shadow:0 0 0 5px #3f9b5a30}
+  .bar{position:relative;height:10px;border-radius:99px;background:var(--green2)}
+  .bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--green)}
+  .bar .now{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--sun);border:3px solid var(--card);transform:translate(-50%,-50%)}
+  .ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:8px;font-variant-numeric:tabular-nums}
+  .today .close{color:var(--mute);font-size:15px;white-space:nowrap}
+
+  /* why */
+  section.b{padding:96px 0 0}
+  .why{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+  .why .big{position:relative;border-radius:22px;overflow:hidden;min-height:460px}
+  .why .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .why .big h2{position:absolute;left:26px;right:26px;bottom:24px;color:#fff;font-size:clamp(34px,4.5vw,52px);text-shadow:0 2px 24px #0008}
+  .points{display:grid;gap:14px}
+  .pt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+  .pt h3{font-size:26px;margin-bottom:6px}
+  .pt p{color:var(--mute);font-size:16px}
+  .pt small{display:block;margin-top:10px;font-size:13.5px;color:var(--green);font-weight:600}
+
+  /* celebrate */
+  .cel{margin-top:96px;background:var(--green);color:#f4f1e8;border-radius:28px;padding:52px clamp(18px,5vw,56px);display:grid;grid-template-columns:.95fr 1.05fr;gap:44px}
+  :root[data-theme="dark"] .cel{background:#1f2e22}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cel{background:#1f2e22}}
+  .cel .kicker{color:var(--sun)}
+  .cel h2{font-size:clamp(36px,5vw,60px);margin:12px 0 12px}
+  .cel p.l{color:#dfe7da;max-width:40ch}
+  .q{margin-top:22px}
+  .q label,.q .lab{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#cfe0cb;margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{border:1.5px solid #ffffff55;background:transparent;color:#f4f1e8;font:500 15px Outfit,sans-serif;padding:8px 15px;border-radius:10px;cursor:pointer}
+  .chips button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#2b2410;font-weight:600}
+  .step{display:inline-flex;align-items:center;border:1.5px solid #ffffff55;border-radius:12px;overflow:hidden}
+  .step button{width:46px;height:46px;border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+  .step button:hover{background:#ffffff1a}
+  .step output{min-width:70px;text-align:center;font:400 28px Gloock,serif}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row input,.row select{width:100%;padding:12px 12px;border-radius:10px;border:1.5px solid #ffffff55;background:#ffffff14;color:#fff;font:500 16px Outfit,sans-serif;color-scheme:dark}
+  .row select option{color:#1c1d1a}
+  .plan{background:#f4f1e8;color:#1c1d1a;border-radius:22px;padding:22px;display:flex;flex-direction:column}
+  .plan svg{width:100%;height:auto;display:block;background:#ebe6d9;border-radius:14px}
+  .plan .sum{font:400 26px/1.15 Gloock,serif;margin:16px 0 4px}
+  .plan .sub{color:#66685f;font-size:15px}
+  .plan .btn{margin-top:16px;width:100%}
+  .plan .fine{font-size:13px;color:#66685f;margin-top:10px;text-align:center}
+
+  /* gallery + reviews */
+  .gal{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:14px}
+  .gal img{border-radius:18px;width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+  .gal img:nth-child(2){aspect-ratio:auto}
+  .rv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .rv blockquote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;font:400 20px/1.3 Gloock,serif}
+  .rv cite{display:block;margin-top:12px;font:500 14px Outfit,sans-serif;font-style:normal;color:var(--mute)}
+  .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+  .hd h2{font-size:clamp(34px,4.6vw,54px)}
+  .hd p{color:var(--mute);max-width:42ch}
+
+  /* visit */
+  .visit{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}
+  .vcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+  .vcard h3{font-size:32px;margin-bottom:10px}
+  .hours{width:100%;border-collapse:collapse;margin:18px 0 20px}
+  .hours td{padding:8px 0;border-bottom:1px dashed var(--line)}
+  .hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .hours tr.on td{color:var(--green);font-weight:600}
+  .acts{display:flex;flex-wrap:wrap;gap:10px}
+  .map{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:380px}
+  .map iframe{border:0;width:100%;height:100%;min-height:380px;filter:grayscale(.35)}
+  footer{margin-top:90px;padding:26px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:14px}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:26px}
+    .disc{max-width:420px;width:100%;justify-self:center;order:-1}
+    .stamp{width:96px;height:96px;font-size:11.5px}
+    .stamp b{font-size:24px}
+    .today{grid-template-columns:1fr;gap:12px}
+    .why,.cel,.visit{grid-template-columns:1fr}
+    .why .big{min-height:340px}
+    .gal{grid-template-columns:1fr 1fr}
+    .gal img:nth-child(2){grid-column:span 2;order:-1;aspect-ratio:4/3}
+    .rv{grid-template-columns:1fr}
+    section.b{padding-top:72px}
+    .cel{margin-top:72px}
+  }
+</style>
+</head>
+<body>
+<script>
+/* ---- İşletme bilgileri: teslimde buradan güncellenir ---- */
+const SITE = {
+  whatsapp: "905064797610",   // doğrulanacak
+  phone: "+905064797610",
+  hours: [ // 0 = Pazar
+    ["10:00","24:00"], ["10:00","23:00"], ["10:00","23:00"], ["10:00","23:00"], ["10:00","23:00"], ["10:00","23:00"], ["10:00","24:00"]
+  ]
+};
+</script>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#">kata<span></span></a>
+    <a class="btn line" href="#kutla">Kutlama planla</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="kicker">Postane Sokağı · Kadıköy</span>
+      <h1>kata<i>.</i><br>kahve</h1>
+      <p>Sakin bir masa, iyi bir kahve ve taze çay. Kitabınızı ya da arkadaşlarınızı getirin.</p>
+      <div class="cta">
+        <a class="btn" href="#ziyaret">Yol tarifi</a>
+        <a class="btn line" href="#kutla">Kutlama planla</a>
+      </div>
+    </div>
+    <div class="disc">
+      <img src="img/latte.jpg" alt="Yuvarlak ahşap masada latte" width="1000" height="1299" fetchpriority="high">
+      <div class="stamp"><div><b>4,8</b>Google'da<br>94 yorum</div></div>
+    </div>
+  </section>
+
+  <div class="today" id="today">
+    <div class="st"><i></i><span id="stt">…</span></div>
+    <div>
+      <div class="bar"><div class="fill" id="fill"></div><div class="now" id="dot"></div></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <div class="close" id="cls"></div>
+  </div>
+
+  <section class="b">
+    <div class="why">
+      <div class="big">
+        <img src="img/golge.jpg" alt="Pencereden düşen gölgeler arasında bir fincan kahve" loading="lazy">
+        <h2>Gürültüden uzak, kahvesi yakın.</h2>
+      </div>
+      <div class="points">
+        <div class="pt"><h3>Sessiz bir köşe</h3><p>Çalışmak, okumak ya da sadece oturmak için. Acele eden yok.</p><small>Furkan K.: mekanı sessiz, kahveyi lezzetli bulmuş.</small></div>
+        <div class="pt"><h3>Çay da kahve de taze</h3><p>Kahvenin yanında çay seçenekleri de var.</p><small>Tuğçe S.: çayın bayat olmamasından çok memnun kalmış.</small></div>
+        <div class="pt"><h3>Güler yüzlü bir ekip</h3><p>Küçük bir mahalle kafesinin sıcaklığı.</p><small>Yorumlarda en çok geçen: güler yüzlü, nazik işletmeciler.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cel" id="kutla">
+    <div>
+      <span class="kicker">Küçük kutlamalar</span>
+      <h2>Doğum gününü Kata'da yapın.</h2>
+      <p class="l">Kaç kişi geleceğinizi seçin; masa düzeni aşağıda belirsin. Gün ve saati ekleyip WhatsApp'tan gönderin, detayları birlikte planlayalım.</p>
+
+      <div class="q"><span class="lab">Ne kutluyoruz?</span>
+        <div class="chips" id="occ">
+          <button type="button" aria-pressed="true">Doğum günü</button>
+          <button type="button" aria-pressed="false">Arkadaş buluşması</button>
+          <button type="button" aria-pressed="false">Bride to be</button>
+          <button type="button" aria-pressed="false">Ekip / toplantı</button>
+        </div>
+      </div>
+      <div class="q"><span class="lab" id="pl">Kaç kişi?</span>
+        <div class="step" role="group" aria-labelledby="pl">
+          <button type="button" id="minus" aria-label="Bir kişi azalt">−</button>
+          <output id="n" aria-live="polite">8</output>
+          <button type="button" id="plus" aria-label="Bir kişi ekle">+</button>
+        </div>
+      </div>
+      <div class="q row">
+        <div><label for="d">Gün</label><input type="date" id="d"></div>
+        <div><label for="t">Saat</label><select id="t"></select></div>
+      </div>
+    </div>
+
+    <div class="plan">
+      <svg id="tables" viewBox="0 0 520 300" role="img" aria-label="Masa düzeni"></svg>
+      <div class="sum" id="sum"></div>
+      <div class="sub" id="sub"></div>
+      <a class="btn green" id="send" target="_blank" rel="noopener" href="#">WhatsApp'tan gönder</a>
+      <p class="fine">Pasta ve ikram seçeneklerini mesajlaşırken konuşuruz.</p>
+    </div>
+  </section>
+
+  <section class="b">
+    <div class="hd"><h2>Kata'dan kareler</h2><p>Kahve, çay ve uzun sohbetler. Fotoğraflar temsilidir; kendi kareleriniz eklenecek.</p></div>
+    <div class="gal">
+      <img src="img/kose.jpg" alt="Bitkili, sade bir kafe köşesi" loading="lazy">
+      <img src="img/kutlama.jpg" alt="Kafede doğum günü kutlayan arkadaşlar" loading="lazy">
+      <img src="img/ic.jpg" alt="Ahşap masalar ve bitkilerle kafe içi" loading="lazy">
+    </div>
+    <div class="rv">
+      <blockquote>En tatlı kafelerden biri; işletmeciler güler yüzlü, kahve çok lezzetli.<cite>Google yorumundan</cite></blockquote>
+      <blockquote>Tekrar tekrar gelmek isteyeceğiniz bir yer; kahve de sunumu da harika.<cite>Büşra Z. S. · Google yorumundan</cite></blockquote>
+      <blockquote>Kızının doğum gününü burada kutlamış; ekip memnun kalmaları için elinden geleni yapmış.<cite>Google yorumundan</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="b" id="ziyaret">
+    <div class="visit">
+      <div class="vcard">
+        <span class="kicker">Ziyaret</span>
+        <h3 style="margin-top:10px">Postane Sk. No:18B</h3>
+        <p>Eğitim Mah., Kadıköy / İstanbul</p>
+        <table class="hours" id="hours"></table>
+        <div class="acts">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=40.9890226,29.0493628" target="_blank" rel="noopener">Yol tarifi</a>
+          <a class="btn line" id="call" href="#">Ara</a>
+          <a class="btn line" href="https://www.instagram.com/katacoffeetr/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="map"><iframe title="Kata Coffee konumu" loading="lazy" src="https://maps.google.com/maps?q=40.9890226,29.0493628&z=17&output=embed"></iframe></div>
+    </div>
+  </section>
+
+  <footer><span>© kata coffee · Kadıköy</span><span>Her gün 10:00'dan itibaren açık</span></footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const wa = t => "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(t);
+  $("call").href = "tel:" + SITE.phone;
+  const toM = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+
+  /* ---- today band (Istanbul time) ---- */
+  const DAYS = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+  const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Istanbul", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+  const wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.find(x => x.type === "weekday").value);
+  const mins = (+p.find(x => x.type === "hour").value % 24) * 60 + +p.find(x => x.type === "minute").value;
+  const [o, c] = SITE.hours[wd].map(toM);
+  const isOpen = mins >= o && mins < c;
+  const pct = Math.min(1, Math.max(0, (mins - o) / (c - o)));
+  $("fill").style.width = pct * 100 + "%"; $("dot").style.left = pct * 100 + "%";
+  $("today").classList.toggle("open", isOpen);
+  $("stt").textContent = isOpen ? "Şu an açık" : (mins < o ? "Birazdan açılıyor" : "Bugünlük kapandı");
+  const fmt = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  $("cls").textContent = isOpen ? "Kapanış " + fmt(c) : "Açılış " + SITE.hours[(wd + (mins >= c ? 1 : 0)) % 7][0];
+  const tk = $("ticks"); for (let m = o; m <= c; m += 180) tk.insertAdjacentHTML("beforeend", `<span>${fmt(m)}</span>`);
+  const hb = $("hours");
+  [1,2,3,4,5,6,0].forEach(d => {
+    const h = SITE.hours[d];
+    hb.insertAdjacentHTML("beforeend", `<tr class="${d === wd ? "on" : ""}"><td>${DAYS[d]}</td><td>${h[0]}–${h[1] === "24:00" ? "00:00" : h[1]}</td></tr>`);
+  });
+
+  /* ---- celebration planner ---- */
+  const st = { occ: "Doğum günü", n: 8 };
+  document.querySelectorAll("#occ button").forEach(b => b.addEventListener("click", () => {
+    st.occ = b.textContent;
+    document.querySelectorAll("#occ button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    draw();
+  }));
+  $("minus").addEventListener("click", () => { st.n = Math.max(2, st.n - 1); draw(); });
+  $("plus").addEventListener("click", () => { st.n = Math.min(24, st.n + 1); draw(); });
+
+  const d = $("d");
+  const tomorrow = new Date(Date.now() + 864e5);
+  d.min = tomorrow.toISOString().slice(0, 10); d.value = d.min;
+  const ts = $("t");
+  for (let m = 11 * 60; m <= 21 * 60; m += 30) ts.insertAdjacentHTML("beforeend", `<option>${fmt(m)}</option>`);
+  ts.value = "15:00";
+  d.addEventListener("change", draw); ts.addEventListener("change", draw);
+
+  function draw() {
+    $("n").textContent = st.n;
+    // tables of 4 seats joined into one long table: 2 per side per table, +1 at each end when it helps
+    const ends = st.n > 4 ? 2 : 0;
+    const perSide = Math.ceil((st.n - ends) / 2);
+    const units = Math.max(1, Math.ceil(perSide / 2));
+    const tw = 70, th = 80, W = units * tw, x0 = (520 - W) / 2, y0 = 110;
+    let s = `<rect x="${x0}" y="${y0}" width="${W}" height="${th}" rx="8" fill="#c9a97c" stroke="#a5875c" stroke-width="2"/>`;
+    for (let u = 1; u < units; u++) s += `<line x1="${x0 + u * tw}" y1="${y0}" x2="${x0 + u * tw}" y2="${y0 + th}" stroke="#a5875c" stroke-dasharray="3 4"/>`;
+    let placed = 0;
+    const chair = (cx, cy) => { placed++; s += `<circle cx="${cx}" cy="${cy}" r="15" fill="${placed === 1 && st.occ === "Doğum günü" ? "#f0c86a" : "#3f6a4b"}"/>`; };
+    const gap = W / perSide;
+    for (let i = 0; i < perSide && placed < st.n - ends; i++) chair(x0 + gap * (i + .5), y0 - 24);
+    for (let i = 0; i < perSide && placed < st.n - ends; i++) chair(x0 + gap * (i + .5), y0 + th + 24);
+    if (ends) { chair(x0 - 26, y0 + th / 2); if (placed < st.n) chair(x0 + W + 26, y0 + th / 2); }
+    if (st.occ === "Doğum günü") s += `<g transform="translate(${x0 + W / 2},${y0 + th / 2})"><circle r="20" fill="#fff" stroke="#e5d7c0" stroke-width="3"/><rect x="-2" y="-30" width="4" height="12" fill="#e07a5f"/><circle cy="-33" r="3" fill="#f0c86a"/></g>`;
+    s += `<text x="16" y="284" font-family="Outfit" font-size="13" fill="#66685f">${units} masa birleşik · ${st.n} kişi</text>`;
+    $("tables").innerHTML = s;
+
+    const day = d.value ? new Date(d.value + "T12:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" }) : "";
+    $("sum").textContent = `${st.occ}, ${st.n} kişi`;
+    $("sub").textContent = `${day} · saat ${ts.value}`;
+    $("send").href = wa(`Merhaba Kata, ${day} saat ${ts.value} için ${st.n} kişilik bir ${st.occ.toLocaleLowerCase("tr-TR")} planlıyoruz. Uygun musunuz? Masa düzeni ve ikramlar hakkında bilgi alabilir miyim?`);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
