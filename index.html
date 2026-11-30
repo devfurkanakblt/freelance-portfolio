@@ -92,6 +92,10 @@
   .phone figcaption{margin-top:14px;color:var(--slate);font-size:.9375rem}
   .phone figcaption b{display:block;color:var(--ink);font:600 1.1875rem/1.3 "Bricolage Grotesque",sans-serif}
   @media(min-width:900px){.phones{display:grid;grid-template-columns:repeat(auto-fill,252px);justify-content:space-between;row-gap:40px;overflow:visible}}
+  .sub-h{font:700 clamp(1.35rem,3vw,1.75rem)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:56px 0 20px}
+  .reels .screen{height:432px}
+  .screen video{width:100%;height:100%;object-fit:cover;display:block;background:#14161A}
+  @media(min-width:900px){.phones.reels{justify-content:start;column-gap:48px}}
   .term{display:grid;gap:16px;margin-top:28px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:18px}
   @media(min-width:720px){.term{grid-template-columns:auto 1fr;align-items:center}}
   .term pre{margin:0;background:#14161A;color:#9FE6A0;font:500 .8125rem/1.7 ui-monospace,Consolas,monospace;padding:14px 18px;border-radius:6px;white-space:pre-wrap}
@@ -140,6 +144,22 @@
       <figure class="phone" id="d-kahve">
         <div class="screen"><iframe src="samples/landing-roastery/" title="Kahve kavurma evi sitesi örneği" loading="lazy"></iframe></div>
         <figcaption><b>Kahve kavurma evi</b>Kavurma eğrisi, fincan sayısına göre abonelik hesaplayıcı. <a href="samples/landing-roastery/">Tam ekran aç</a></figcaption>
+      </figure>
+    </div>
+    <h3 class="sub-h" id="videos">Kısa videolar</h3>
+    <p class="hint">Reels, TikTok ve Shorts için 9:16 kurgu. Kesimler müziğin ritmine göre. Sesi açmak için videoya dokunun.</p>
+    <div class="phones reels">
+      <figure class="phone">
+        <div class="screen"><video src="samples/videolar/berber.mp4" poster="samples/videolar/berber.jpg" muted loop playsinline preload="none" controls aria-label="Berber tanıtım videosu"></video></div>
+        <figcaption><b>Berber</b>15 saniye, hızlı kesimler ve kalın yazılar. Sonda randevu çağrısı.</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="screen"><video src="samples/videolar/pastane.mp4" poster="samples/videolar/pastane.jpg" muted loop playsinline preload="none" controls aria-label="Pastane tanıtım videosu"></video></div>
+        <figcaption><b>Pastane</b>Bir pastanın hikâyesi, adım adım. Sonda sipariş çağrısı.</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="screen"><video src="samples/videolar/kafe.mp4" poster="samples/videolar/kafe.jpg" muted loop playsinline preload="none" controls aria-label="Kafe tanıtım videosu"></video></div>
+        <figcaption><b>Kafe</b>Sakin bir sabah, çekirdekten latte art'a. Sonda adres ve saatler.</figcaption>
       </figure>
     </div>
     <a class="term" href="https://github.com/devfurkanakblt/price-tracker-scraper">
@@ -192,7 +212,7 @@
 
   <footer>
     <span>Furkan Akbulut, Türkiye. Yurt içi ve yurt dışı müşterilerle çalışıyorum.</span>
-    <span><a href="https://github.com/devfurkanakblt">GitHub</a> · Fotoğraflar: <a href="https://unsplash.com">Unsplash</a></span>
+    <span><a href="https://github.com/devfurkanakblt">GitHub</a> · Fotoğraflar: <a href="https://unsplash.com">Unsplash</a> · Video ve müzik: <a href="https://mixkit.co">Mixkit</a></span>
   </footer>
 </div>
 <script>
@@ -208,6 +228,14 @@
     var best=null,d=1e9;[].forEach.call(row.children,function(c){var x=Math.abs(c.offsetLeft-row.offsetLeft-row.scrollLeft);if(x<d){d=x;best=c.id}});mark(best);
   },{passive:true});
   mark(tabs[0].dataset.t);
+})();
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('.reels video'));
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var v=e.target;if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause();
+  })},{threshold:.6});
+  vids.forEach(function(v){io.observe(v)});
 })();
 </script>
 </body>
