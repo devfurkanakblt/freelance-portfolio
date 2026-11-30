@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XYZ Cihangir · Coffee Guru</title>
+<meta name="description" content="Specialty coffee in Cihangir, Istanbul. V60, Turkish coffee, homemade basil sherbet and iced teas. Open every day 9:00–22:00.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"XYZ Cihangir – The Coffee Guru","telephone":"+905343223124",
+"address":{"@type":"PostalAddress","streetAddress":"Kılıçali Paşa Mah., Anahtar Sk. No:3/A","addressLocality":"Beyoğlu","addressRegion":"İstanbul","postalCode":"34433","addressCountry":"TR"},
+"geo":{"@type":"GeoCoordinates","latitude":41.0301324,"longitude":28.9828095},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"22:00"}],
+"sameAs":["https://www.instagram.com/xyzcihangircoffee/"]}
+</script>
+<style>
+  :root{
+    --wall:#efe4d2; --card:#fbf5ea; --ink:#22201c; --mute:#6b6255; --line:#dccdb5;
+    --teal:#1f4a47; --terra:#c0603a; --butter:#f2cf7a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --wall:#171513; --card:#211e1a; --ink:#f1e8d8; --mute:#b3a792; --line:#3a342c;
+      --teal:#7fc1b8; --terra:#ec8a62; --butter:#f2cf7a;
+    }
+  }
+  :root[data-theme="dark"]{
+    --wall:#171513; --card:#211e1a; --ink:#f1e8d8; --mute:#b3a792; --line:#3a342c;
+    --teal:#7fc1b8; --terra:#ec8a62; --butter:#f2cf7a;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--wall);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  /* wallpaper dots, like a living room */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.5;
+    background-image:radial-gradient(circle at 10px 10px,var(--line) 1.6px,transparent 2px);background-size:28px 28px}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05}
+  .tag{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--terra)}
+  :focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--wall);font:600 16px "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer}
+  .btn.o{background:transparent;color:var(--ink)}
+
+  .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .logo{font-family:"Young Serif",serif;font-size:26px;text-decoration:none}
+  .logo small{font:600 12px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-left:8px}
+  .lang{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+  .lang button{border:0;background:transparent;color:var(--ink);font:700 13px "Instrument Sans",sans-serif;padding:7px 12px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--wall)}
+
+  /* hero: framed pictures on a wall */
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:30px 0 70px}
+  .hero h1{font-size:clamp(46px,7vw,88px)}
+  .hero h1 em{font-style:normal;color:var(--terra)}
+  .hero p{font-size:19px;color:var(--mute);max-width:36ch;margin:18px 0 24px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .frames{position:relative;height:520px}
+  .frame{position:absolute;background:var(--card);padding:12px 12px 38px;box-shadow:0 18px 40px -18px #0006;border-radius:4px}
+  .frame img{width:100%;height:100%;object-fit:cover}
+  .frame figcaption{position:absolute;left:12px;bottom:10px;font:400 15px "Young Serif",serif;color:var(--mute)}
+  .f1{width:58%;height:400px;left:4%;top:20px;transform:rotate(-3deg)}
+  .f2{width:46%;height:270px;right:0;top:0;transform:rotate(4deg)}
+  .f3{width:42%;height:240px;right:6%;bottom:0;transform:rotate(-1.5deg)}
+  .f1 img,.f2 img,.f3 img{height:calc(100% - 0px)}
+
+  .hours{background:var(--teal);color:#f4ecdc;border-radius:22px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:space-between}
+  :root[data-theme="dark"] .hours{background:#183331}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hours{background:#183331}}
+  .hours .big{font:400 30px "Young Serif",serif}
+  .hours .st{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+  .hours .st i{width:10px;height:10px;border-radius:50%;background:#9a9a9a}
+  .hours.open .st i{background:#7be095;box-shadow:0 0 0 5px #7be09533}
+  .hours .note{font-size:14.5px;color:#cfe3de;max-width:40ch}
+
+  section.s{padding:90px 0 0}
+  .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+  .hd h2{font-size:clamp(34px,4.6vw,54px);max-width:16ch}
+  .hd p{color:var(--mute);max-width:40ch}
+
+  /* cup finder */
+  .finder{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+  .qs{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+  .q+.q{margin-top:22px}
+  .q h3{font:700 13px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opts button{border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px "Instrument Sans",sans-serif;padding:10px 16px;border-radius:14px;cursor:pointer}
+  .opts button[aria-pressed="true"]{border-color:var(--terra);background:var(--terra);color:#fff}
+  .opts button[disabled]{opacity:.35;cursor:not-allowed}
+  .card{position:relative;border-radius:22px;overflow:hidden;background:#2a211b;color:#f4ecdc;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .3s}
+  .card .in{position:relative;padding:26px;background:linear-gradient(transparent,#1a140fee 40%)}
+  .card h3{font-size:40px;margin:6px 0 8px}
+  .card p{color:#e5d8c2}
+  .say{margin-top:16px;background:var(--butter);color:#2a211b;border-radius:14px;padding:14px 16px}
+  .say small{display:block;font:700 11.5px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+  .say b{font:400 24px "Young Serif",serif}
+  .say span{display:block;font-size:14px;opacity:.75}
+
+  .cats{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:center}
+  .cats .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cats .pics img{border-radius:18px;aspect-ratio:3/4;object-fit:cover;width:100%}
+  .cats .pics img:first-child{margin-top:40px}
+  .cats h2{font-size:clamp(34px,4.6vw,54px);margin:10px 0 14px}
+  .cats p{color:var(--mute);max-width:44ch}
+  .quotes{display:grid;gap:12px;margin-top:22px}
+  .quotes blockquote{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font:400 18px/1.35 "Young Serif",serif}
+  .quotes cite{display:block;margin-top:6px;font:500 13.5px "Instrument Sans",sans-serif;font-style:normal;color:var(--mute)}
+
+  .visit{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}
+  .vc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+  .vc h3{font-size:32px;margin:8px 0 8px}
+  .vc .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .map{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:380px}
+  .map iframe{border:0;width:100%;height:100%;min-height:380px}
+  footer{margin-top:90px;padding:24px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:14px}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:20px;padding-top:10px}
+    .frames{height:380px;order:-1}
+    .f1{height:290px}.f2{height:190px}.f3{height:170px}
+    .finder,.cats,.visit{grid-template-columns:1fr}
+    .card{min-height:400px}
+    section.s{padding-top:70px}
+  }
+  @media (prefers-reduced-motion:reduce){.card img{transition:none}}
+</style>
+</head>
+<body>
+<script>
+/* ---- Business details: update here on delivery ---- */
+const SITE = {
+  phone: "+905343223124",
+  instagram: "https://www.instagram.com/xyzcihangircoffee/",
+  open: "09:00", close: "22:00"          // every day (Instagram bio)
+};
+</script>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">XYZ<small>Cihangir</small></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="en" aria-pressed="true">EN</button>
+      <button type="button" data-l="tr" aria-pressed="false">TR</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="tag" data-i="kick">Specialty coffee · Cihangir</span>
+      <h1 data-i="h1">A living room <em>that brews</em> good coffee.</h1>
+      <p data-i="lede">Slow V60s, Turkish coffee the way it should be, homemade basil sherbet, and a couple of cats who think they own the place.</p>
+      <div class="cta">
+        <a class="btn" href="#cup" data-i="c1">Find your cup</a>
+        <a class="btn o" href="#visit" data-i="c2">Directions</a>
+      </div>
+    </div>
+    <div class="frames" aria-hidden="true">
+      <figure class="frame f1"><img src="img/v60.jpg" alt="" width="1000" height="1378" fetchpriority="high"><figcaption>V60</figcaption></figure>
+      <figure class="frame f2"><img src="img/kedi.jpg" alt="" loading="lazy"><figcaption data-i="cap2">resident</figcaption></figure>
+      <figure class="frame f3"><img src="img/turk.jpg" alt="" loading="lazy"><figcaption data-i="cap3">Türk kahvesi</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="hours" id="hrs">
+    <div>
+      <span class="st"><i></i><span id="st">…</span></span>
+      <div class="big" data-i="every">Every day 9:00–22:00</div>
+    </div>
+    <p class="note" data-i="note">Google sometimes shows 8:00 — we open at 9:00. These are our real hours.</p>
+  </div>
+
+  <section class="s" id="cup">
+    <div class="hd">
+      <h2 data-i="fh">Not sure what to order?</h2>
+      <p data-i="fp">Three taps, one suggestion — plus the Turkish words to say at the counter.</p>
+    </div>
+    <div class="finder">
+      <div class="qs">
+        <div class="q"><h3 data-i="q1">Hot or cold?</h3>
+          <div class="opts" data-q="temp"><button type="button" data-v="hot" data-i="hot">Hot</button><button type="button" data-v="cold" data-i="cold">Cold</button></div></div>
+        <div class="q"><h3 data-i="q2">What are you in the mood for?</h3>
+          <div class="opts" data-q="mood">
+            <button type="button" data-v="light" data-i="light">Light &amp; fruity</button>
+            <button type="button" data-v="strong" data-i="strong">Strong &amp; classic</button>
+            <button type="button" data-v="herbal" data-i="herbal">Sweet &amp; herbal</button>
+            <button type="button" data-v="tea" data-i="tea">Something tea</button>
+          </div></div>
+        <div class="q"><h3 data-i="q3">Staying a while?</h3>
+          <div class="opts" data-q="stay"><button type="button" data-v="quick" data-i="quick">Quick stop</button><button type="button" data-v="long" data-i="long">Laptop / book</button></div></div>
+      </div>
+      <div class="card" aria-live="polite">
+        <img id="cimg" src="img/bloom.jpg" alt="" loading="lazy">
+        <div class="in">
+          <span class="tag" style="color:var(--butter)" data-i="pick">Our pick for you</span>
+          <h3 id="cname">—</h3>
+          <p id="cdesc"></p>
+          <div class="say"><small data-i="say">Say at the counter</small><b id="csay"></b><span id="cpr"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="cats">
+      <div class="pics">
+        <img src="img/kedi2.jpg" alt="A calico cat next to a cup of coffee" loading="lazy">
+        <img src="img/cezve.jpg" alt="Turkish coffee in a copper cezve" loading="lazy">
+      </div>
+      <div>
+        <span class="tag" data-i="ck">From our guests</span>
+        <h2 data-i="ch">Cozy, quiet, and the cats will say hello.</h2>
+        <p data-i="cp">Small and homey, with seats outside and a quiet corner inside for a call or a book. Guests come from all over the world, and the place is run by its owner.</p>
+        <div class="quotes">
+          <blockquote>"The best coffee we had in Istanbul. And that with a super cozy living room atmosphere!"<cite>Tess v. R. · Google</cite></blockquote>
+          <blockquote>"Super friendly staff, cozy atmosphere and awesome Turkish coffee."<cite>Georgii · Google</cite></blockquote>
+          <blockquote>"They got nice V60 coffee and very chill seating area."<cite>Anar R. · Google</cite></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="visit">
+    <div class="visit">
+      <div class="vc">
+        <span class="tag" data-i="vk">Visit</span>
+        <h3>Anahtar Sk. No:3/A</h3>
+        <p>Kılıçali Paşa, Cihangir · Beyoğlu, İstanbul</p>
+        <p style="color:var(--mute);margin-top:10px" data-i="vw">A few minutes' walk down from Taksim and Cihangir's cafés.</p>
+        <div class="acts">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=41.0301324,28.9828095" target="_blank" rel="noopener" data-i="dir">Directions</a>
+          <a class="btn o" id="call" href="#" data-i="call">Call</a>
+          <a class="btn o" href="https://www.instagram.com/xyzcihangircoffee/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="map"><iframe title="XYZ Cihangir map" loading="lazy" src="https://maps.google.com/maps?q=41.0301324,28.9828095&z=17&output=embed"></iframe></div>
+    </div>
+  </section>
+
+  <footer><span>© XYZ Cihangir — The Coffee Guru</span><span data-i="ft">Photos are illustrative until our own are added.</span></footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  $("call").href = "tel:" + SITE.phone;
+
+  const T = {
+    tr: {
+      kick:"Specialty kahve · Cihangir", h1:"Kahvesi güzel bir <em>oturma odası.</em>",
+      lede:"Yavaş demlenen V60, olması gerektiği gibi Türk kahvesi, ev yapımı reyhan şerbeti ve mekanın sahibi olduğunu düşünen birkaç kedi.",
+      c1:"Fincanını bul", c2:"Yol tarifi", cap2:"ev sahibi", cap3:"Türk kahvesi",
+      every:"Her gün 09:00–22:00", note:"Google bazen 08:00 gösteriyor; biz 09:00'da açıyoruz. Gerçek saatlerimiz bunlar.",
+      fh:"Ne içeceğine karar veremedin mi?", fp:"Üç seçim, bir öneri.",
+      q1:"Sıcak mı soğuk mu?", hot:"Sıcak", cold:"Soğuk", q2:"Canın ne istiyor?", light:"Hafif ve meyvemsi", strong:"Sert ve klasik", herbal:"Tatlı ve bitkisel", tea:"Çay gibi bir şey",
+      q3:"Uzun kalacak mısın?", quick:"Kısa mola", long:"Laptop / kitap", pick:"Sana önerimiz", say:"Kasada söyle",
+      ck:"Misafirlerimizden", ch:"Sıcak, sakin; kediler de selam verir.", cp:"Küçük ve samimi; dışarıda oturma alanı, içeride görüşme ya da kitap için sessiz bir köşe. Dünyanın her yerinden misafir geliyor; mekanı sahibi işletiyor.",
+      vk:"Ziyaret", vw:"Taksim'den ve Cihangir kafelerinden birkaç dakika yürüme mesafesinde.", dir:"Yol tarifi", call:"Ara", ft:"Fotoğraflar temsilidir, kendi fotoğraflarımız eklenecek.",
+      open:"Şu an açık", closed:"Şu an kapalı", soon:"09:00'da açılıyor"
+    }
+  };
+  const EN = {}; document.querySelectorAll("[data-i]").forEach(e => EN[e.dataset.i] = e.innerHTML);
+  Object.assign(EN, { open:"Open now", closed:"Closed now", soon:"Opens at 9:00" });
+
+  const DRINKS = {
+    v60:   { img:"img/bloom.jpg", en:["V60 pour-over","Hand-poured, clean and bright. Ask the barista which beans are on today."], tr:["V60","Elle demlenir, temiz ve aromatik. Bugünkü çekirdeği baristaya sorun."], say:"Bir V60, lütfen.", pr:"beer vee-altmush, lüt-fen" },
+    turk:  { img:"img/cezve.jpg", en:["Turkish coffee","Thick, strong and slow-cooked. House tip: try it without sugar."], tr:["Türk kahvesi","Koyu, yoğun, yavaş pişer. Evin tavsiyesi: şekersiz deneyin."], say:"Bir sade Türk kahvesi, lütfen.", pr:"beer sah-deh tewrk kah-veh-see" },
+    basil: { img:"img/turk.jpg", en:["Basil sherbet","Homemade sweet basil sherbet — cold, fragrant, a summer favourite."], tr:["Reyhan şerbeti","Ev yapımı reyhan şerbeti; soğuk, mis kokulu."], say:"Bir reyhan şerbeti, lütfen.", pr:"beer ray-han sher-beh-tee" },
+    icedtea:{ img:"img/kedi2.jpg", en:["Homemade iced tea","Brewed in-house and served cold."], tr:["Ev yapımı soğuk çay","Burada demlenir, soğuk servis edilir."], say:"Bir soğuk çay, lütfen.", pr:"beer soh-ook chai" }
+  };
+  const st = { temp:null, mood:null, stay:null };
+  let L = "en";
+
+  function pick() {
+    if (st.temp === "cold") return st.mood === "tea" ? "icedtea" : "basil";
+    if (st.mood === "strong") return "turk";
+    if (st.mood === "herbal") return st.temp === "hot" ? "turk" : "basil";
+    if (st.stay === "quick" && st.mood !== "light") return "turk";
+    return "v60";
+  }
+  function render() {
+    const k = pick(), d = DRINKS[k];
+    $("cimg").src = d.img;
+    $("cname").textContent = d[L][0];
+    let desc = d[L][1];
+    if (st.stay === "long") desc += L === "en" ? " There's a quiet corner for laptops." : " Laptop için sessiz bir köşe var.";
+    $("cdesc").textContent = desc;
+    $("csay").textContent = d.say;
+    $("cpr").textContent = L === "en" ? "(" + d.pr + ")" : "";
+    document.querySelectorAll('[data-q="mood"] button').forEach(b => {
+      const off = st.temp === "cold" && (b.dataset.v === "strong" || b.dataset.v === "light");
+      b.disabled = off; if (off && st.mood === b.dataset.v) { st.mood = null; b.setAttribute("aria-pressed", "false"); }
+    });
+  }
+  document.querySelectorAll(".opts").forEach(g => g.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    st[g.dataset.q] = b.dataset.v;
+    g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    render();
+  }));
+  document.querySelectorAll(".opts button").forEach(b => b.setAttribute("aria-pressed", "false"));
+
+  /* live status, Istanbul time */
+  const p = new Intl.DateTimeFormat("en-GB", { timeZone:"Europe/Istanbul", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(new Date());
+  const m = (+p.find(x => x.type === "hour").value % 24) * 60 + +p.find(x => x.type === "minute").value;
+  const toM = s => { const [h, mm] = s.split(":").map(Number); return h * 60 + mm; };
+  const isOpen = m >= toM(SITE.open) && m < toM(SITE.close);
+  $("hrs").classList.toggle("open", isOpen);
+  const status = () => (L === "en" ? EN : T.tr)[isOpen ? "open" : (m < toM(SITE.open) ? "soon" : "closed")];
+
+  function setLang(l) {
+    L = l; document.documentElement.lang = l;
+    try { localStorage.setItem("xyz-lang", l); } catch (e) {}
+    const dict = l === "en" ? EN : T.tr;
+    document.querySelectorAll("[data-i]").forEach(e => { if (dict[e.dataset.i] != null) e.innerHTML = dict[e.dataset.i]; });
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+    $("st").textContent = status();
+    render();
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+  let saved = null; try { saved = localStorage.getItem("xyz-lang"); } catch (e) {}
+  setLang(saved === "tr" ? "tr" : "en");
+})();
+</script>
+</body>
+</html>
